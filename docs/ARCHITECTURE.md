@@ -92,14 +92,12 @@ to change.
 
 ## Routing
 
-`js/router.js` runs in two modes:
+`js/router.js` uses the History API. `vercel.json` and `tools/dev-server.js` rewrite
+unknown paths to `index.html`, so `/portal/complaints` can be opened directly.
 
-- **history** over http(s): clean paths such as `/portal/complaints`, with
-  `vercel.json` and `tools/dev-server.js` rewriting unknown paths to `index.html`
-- **hash** on `file://`: `#/portal/complaints`, so double-clicking the file still works
-
-`index.html` adds `<base href="/">` only over http(s) so deep links resolve their assets
-from the site root.
+Assets are referenced with root-absolute paths (`/css/...`, `/js/...`). That keeps deep
+links working without a `<base>` tag race, and means the app must be served from the domain
+root — which is how Vercel deploys it.
 
 ## Guards
 

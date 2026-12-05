@@ -1,5 +1,7 @@
 /* ============================================================
-   Router — clean paths on http(s), hash paths on file://
+   Router — History API routing with a single entry document.
+   Deep links are rewritten to index.html by vercel.json and
+   tools/dev-server.js.
    ============================================================ */
 
 (function (global) {
@@ -8,20 +10,13 @@
   const CCMS = (global.CCMS = global.CCMS || {});
 
   const Router = {
-    mode: 'history',
     routes: [],
     notFound: null,
     current: null,
 
     init: function () {
-      this.mode = global.location.protocol === 'file:' ? 'hash' : 'history';
-
       global.addEventListener('popstate', function () { Router.resolve(); });
-      global.addEventListener('hashchange', function () {
-        if (Router.mode === 'hash') Router.resolve();
-      });
       document.addEventListener('click', function (event) { Router._onClick(event); });
-
       return this;
     },
 
@@ -35,17 +30,11 @@
     },
 
     href: function (path) {
-      return this.mode === 'hash' ? '#' + path : path;
+      return path;
     },
 
     parse: function () {
-      let full;
-      if (this.mode === 'hash') {
-        full = global.location.hash.replace(/^#/, '') || '/';
-      } else {
-        full = global.location.pathname + global.location.search;
-      }
-
+      const full = global.location.pathname + global.location.search;
       const queryIndex = full.indexOf('?');
       const pathname = (queryIndex >= 0 ? full.slice(0, queryIndex) : full) || '/';
       const query = {};
@@ -87,19 +76,6 @@
 
     navigate: function (path, options) {
       const replace = Boolean(options && options.replace);
-
-      if (this.mode === 'hash') {
-        if (replace) {
-          global.history.replaceState(null, '', '#' + path);
-          this.resolve();
-        } else if ('#' + path === global.location.hash) {
-          this.resolve();
-        } else {
-          global.location.hash = path;
-        }
-        return;
-      }
-
       global.history[replace ? 'replaceState' : 'pushState'](null, '', path);
       this.resolve();
     },

@@ -18,12 +18,6 @@ Vercel with one click.
 
 ## Quick start
 
-**Option 1 — double-click `index.html`.**
-Works immediately. The app switches to hash URLs (`#/portal/submit`) because there is no
-web server to rewrite deep links.
-
-**Option 2 — local server (closest to production).**
-
 ```bash
 npm run dev
 ```
@@ -32,6 +26,11 @@ Open <http://localhost:3000>. Clean URLs such as `/portal/submit` work because t
 server mirrors the Vercel rewrite.
 
 No dependencies to install. Node 18 or newer.
+
+The app uses root-absolute asset paths and History API routes, so it has to be served over
+http(s) from the site root. Opening `index.html` straight from disk will load the HTML but
+not its styles or scripts. Any static server with an `index.html` fallback works; the
+included `tools/dev-server.js` is one.
 
 ---
 
