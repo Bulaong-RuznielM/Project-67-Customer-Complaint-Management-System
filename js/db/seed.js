@@ -167,7 +167,7 @@
           });
         });
 
-        tx.data.tables.counters.push({ name: 'ticket_sequence', value: 144 });
+        tx.insert('counters', { name: 'ticket_sequence', value: 144 });
       });
 
       return db;

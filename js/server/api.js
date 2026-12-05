@@ -121,6 +121,20 @@
 
   const listeners = new Set();
 
+  function errorResponse(error) {
+    if (!error.status && global.console) {
+      global.console.error('[CCMS API]', error);
+    }
+    return {
+      ok: false,
+      status: error.status || 500,
+      error: {
+        message: error.status ? error.message : 'Something went wrong. Please try again.',
+        fields: error.fields || null
+      }
+    };
+  }
+
   CCMS.Api = {
     db: null,
     log: [],
@@ -136,8 +150,6 @@
       const started = nowMs();
 
       return U.sleep(110 + Math.round(Math.random() * 150)).then(function () {
-        let response;
-
         try {
           const url = new URL(path, 'http://ccms.local');
           const found = matchRoute(upper, url.pathname);
@@ -165,32 +177,32 @@
           }
 
           const data = route.handler(context);
+
           if (data && typeof data.then === 'function') {
-            return data.then(function (resolved) {
-              return self._finish(upper, path, route.status, {
-                ok: true,
-                status: route.status,
-                data: resolved
-              }, started);
-            });
+            return data.then(
+              function (resolved) {
+                return self._finish(upper, path, route.status, {
+                  ok: true,
+                  status: route.status,
+                  data: resolved
+                }, started);
+              },
+              function (error) {
+                const failure = errorResponse(error);
+                return self._finish(upper, path, failure.status, failure, started);
+              }
+            );
           }
 
-          response = { ok: true, status: route.status, data: data };
+          return self._finish(upper, path, route.status, {
+            ok: true,
+            status: route.status,
+            data: data
+          }, started);
         } catch (error) {
-          response = {
-            ok: false,
-            status: error.status || 500,
-            error: {
-              message: error.status ? error.message : 'Something went wrong. Please try again.',
-              fields: error.fields || null
-            }
-          };
-          if (!error.status && global.console) {
-            global.console.error('[CCMS API]', error);
-          }
+          const failure = errorResponse(error);
+          return self._finish(upper, path, failure.status, failure, started);
         }
-
-        return self._finish(upper, path, response.status, response, started);
       });
     },
 

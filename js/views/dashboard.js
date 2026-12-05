@@ -150,6 +150,7 @@
     const categoryFilter = document.getElementById('category-filter');
 
     let requestId = 0;
+    let detailHandled = false;
 
     function hasFilters() {
       return Boolean(filters.search || filters.status || filters.category);
@@ -210,7 +211,8 @@
           region.innerHTML = tableMarkup(tickets.map(row).join(''), false);
         }
 
-        if (context.params && context.params.id) {
+        if (!detailHandled && context.params && context.params.id) {
+          detailHandled = true;
           openDetail(context.params.id);
         }
       });
