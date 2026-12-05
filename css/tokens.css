@@ -1,0 +1,86 @@
+/* ============================================================
+   ApexCloud CCMS — design tokens
+   Production values from Design-spec §13. Never the wireframe grays.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --platinum: #E7ECEF;
+  --dusk-blue: #274C77;
+  --dusk-blue-hover: #1B3550;
+  --steel-blue: #6096BA;
+  --steel-ink: #3A6B92;
+  --icy-blue: #A3CEF1;
+  --pitch-black: #141200;
+
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-alt: #F4F7F9;
+  --surface-hover: #FAFBFD;
+
+  /* Lines */
+  --border: #D1D9E0;
+  --border-strong: #B9C4CF;
+
+  /* Text */
+  --text: #141200;
+  --text-soft: #33475B;
+  --muted: #5C6B7A;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #C5E0F5;
+
+  /* Feedback */
+  --danger: #B42318;
+  --danger-bg: #FEF3F2;
+  --danger-border: #FDA29B;
+  --success: #166534;
+  --success-bg: #F0F7FC;
+  --success-border: #A3CEF1;
+  --info: #274C77;
+
+  /* Status badges */
+  --badge-open-bg: #FEF3C7;
+  --badge-open-fg: #92400E;
+  --badge-progress-bg: #DBEAFE;
+  --badge-progress-fg: #1E40AF;
+  --badge-resolved-bg: #DCFCE7;
+  --badge-resolved-fg: #166534;
+  --badge-closed-bg: #E9EEF4;
+  --badge-closed-fg: #5A6B80;
+
+  /* Priority badges */
+  --badge-critical-bg: #FEE2E2;
+  --badge-critical-fg: #991B1B;
+  --badge-high-bg: #FFEDD5;
+  --badge-high-fg: #9A3412;
+  --badge-normal-bg: #F1F5F9;
+  --badge-normal-fg: #475569;
+  --badge-low-bg: #F8FAFC;
+  --badge-low-fg: #64748B;
+
+  /* Type */
+  --font-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, "Courier New", monospace;
+
+  --fs-page: 28px;
+  --fs-section: 16px;
+  --fs-body: 13.5px;
+  --fs-small: 12px;
+  --fs-meta: 10.5px;
+
+  /* Geometry */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-pill: 20px;
+
+  --topbar-h: 64px;
+  --tabs-h: 44px;
+  --footer-h: 56px;
+  --content-w: 1120px;
+
+  --shadow-card: 0 10px 25px rgba(20, 18, 0, 0.05);
+  --shadow-modal: 0 18px 40px rgba(20, 18, 0, 0.25);
+  --focus-ring: 0 0 0 3px rgba(163, 206, 241, 0.45);
+
+  --transition: 160ms ease;
+}

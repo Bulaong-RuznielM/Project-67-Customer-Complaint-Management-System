@@ -1,0 +1,10 @@
+{
+  "name": "apexcloud-ccms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ApexCloud Customer Complaint Management System - Project 67 (school demo)",
+  "scripts": {
+    "dev": "node tools/dev-server.js",
+    "start": "node tools/dev-server.js"
+  }
+}

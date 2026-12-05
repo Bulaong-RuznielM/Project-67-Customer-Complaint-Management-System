@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexCloud &middot; Customer Complaint Management System</title>
+<meta name="description" content="ApexCloud Customer Complaint Management System — role-based complaint portal demo for Project 67.">
+<meta name="color-scheme" content="light">
+<script>
+  /* Clean deep links (/portal/complaints) need root-relative assets.
+     On file:// the page already resolves assets beside itself, so the
+     base is only added when the app is served over http(s). */
+  if (location.protocol !== 'file:') document.write('<base href="/">');
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23274C77'/%3E%3Ctext x='16' y='23' font-family='Segoe UI,Arial,sans-serif' font-size='19' font-weight='700' fill='%23A3CEF1' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header id="topbar" class="topbar"></header>
+<nav id="tabs" class="tabs" aria-label="Primary navigation"></nav>
+<main id="main" class="main" tabindex="-1"></main>
+<footer id="footer" class="footer"></footer>
+
+<div id="modal-root"></div>
+<div id="inspector-root"></div>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+
+<!-- Layered like a real stack: config → utils → data → server → client → UI → views → bootstrap -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/db/schema.js"></script>
+<script src="js/db/database.js"></script>
+<script src="js/db/seed.js"></script>
+<script src="js/server/session.js"></script>
+<script src="js/server/validate.js"></script>
+<script src="js/server/auth-service.js"></script>
+<script src="js/server/ticket-service.js"></script>
+<script src="js/server/api.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/router.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/forms.js"></script>
+<script src="js/ui/modal.js"></script>
+<script src="js/ui/shell.js"></script>
+<script src="js/ui/inspector.js"></script>
+<script src="js/views/login.js"></script>
+<script src="js/views/signup.js"></script>
+<script src="js/views/submit.js"></script>
+<script src="js/views/complaints.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/ticket-detail.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
