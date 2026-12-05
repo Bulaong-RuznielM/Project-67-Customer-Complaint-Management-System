@@ -8,6 +8,7 @@ behave like a real product, but everything runs in the browser. There is no serv
 build step, and no external service. The database persists in `localStorage`.
 
 **Repository:** <https://github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System> (private)
+**Live demo:** <https://project-67-apexcloud-ccms.vercel.app>
 
 That trade-off is deliberate. Vercel's filesystem is read-only and resets between
 requests, so a fake database on a serverless host would lose data. Keeping the demo
@@ -106,12 +107,11 @@ For anything else, see [`docs/EDITING.md`](docs/EDITING.md).
 
 ## Deploy to Vercel
 
-1. The project is already pushed to GitHub. In Vercel, choose **Add New → Project** and
-   import `Project-67-Customer-Complaint-Management-System`.
-2. Leave the framework preset as **Other**. No build command and no output directory are
-   needed; `vercel.json` already forces the static preset and rewrites deep links to
-   `index.html`.
-3. Deploy.
+The project is linked to this repository, so every push to `main` deploys to production.
+To deploy manually: **Add New → Project**, import
+`Project-67-Customer-Complaint-Management-System`, leave the framework preset as **Other**.
+No build command and no output directory are needed; `vercel.json` already forces the
+static preset and rewrites deep links to `index.html`.
 
 If Vercel ever guesses a framework, set **Framework Preset** to `Other`, **Build Command**
 to empty, and **Output Directory** to `.`.
