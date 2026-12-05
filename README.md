@@ -7,6 +7,8 @@ This is a **full-stack-like** web app: the screens, roles, validation, API and d
 behave like a real product, but everything runs in the browser. There is no server, no
 build step, and no external service. The database persists in `localStorage`.
 
+**Repository:** <https://github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System> (private)
+
 That trade-off is deliberate. Vercel's filesystem is read-only and resets between
 requests, so a fake database on a serverless host would lose data. Keeping the demo
 database in the browser means the app runs offline, survives reloads, and deploys to
@@ -105,12 +107,12 @@ For anything else, see [`docs/EDITING.md`](docs/EDITING.md).
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Leave the framework preset as **Other**. No build command and no output directory are
+1. The project is already pushed to GitHub. In Vercel, choose **Add New → Project** and
+   import `Project-67-Customer-Complaint-Management-System`.
+2. Leave the framework preset as **Other**. No build command and no output directory are
    needed; `vercel.json` already forces the static preset and rewrites deep links to
    `index.html`.
-4. Deploy.
+3. Deploy.
 
 If Vercel ever guesses a framework, set **Framework Preset** to `Other`, **Build Command**
 to empty, and **Output Directory** to `.`.
