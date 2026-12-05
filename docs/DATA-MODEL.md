@@ -72,8 +72,8 @@ Defined in `js/db/schema.js`. Fixtures live in `js/db/seed.js`.
 | `name` | string | primary key |
 | `value` | number | next value to hand out |
 
-`ticket_sequence` starts at **144**, so the first created ticket is `0174`-style
-`CAT-2026-0144`.
+`ticket_sequence` starts at **144**, so the first ticket created in a fresh demo is
+`0144` (for example `FIL-2026-0144`).
 
 ## Ticket number
 

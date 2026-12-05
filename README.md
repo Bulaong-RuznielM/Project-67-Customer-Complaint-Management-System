@@ -121,8 +121,9 @@ to empty, and **Output Directory** to `.`.
 
 ## Tests and checks
 
-`docs/UAT-CHECKLIST.md` contains the 18 acceptance scenarios from the design
-specification, written as manual test steps. Walk them once before a demo.
+`docs/UAT-CHECKLIST.md` contains the acceptance scenarios from the design
+specification, written as manual test steps, plus demo-specific checks. Walk them once
+before a demo.
 
 ---
 
