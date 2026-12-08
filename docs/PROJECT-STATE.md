@@ -48,7 +48,7 @@ All four are version 1.1, in DOCX and PDF, and committed under `Documents/` in t
 |---|---|---|
 | Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 |
 | Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 |
-| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 11 |
+| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
 `Documents/README.md` is the index. `Documents/_build/` holds the docx-js sources and screenshots.
@@ -121,6 +121,6 @@ Convert to PDF with Word COM. Kill headless `WINWORD` processes first. Use `Save
 ## 10. Next actions
 
 - Review the documents, especially the UAT results.
-- Collect the signatures in the BRD, SDD and UAT approval blocks.
+- Check the typed signatures and dates in the BRD, SDD and UAT approval blocks. Wet signatures are only needed if the school requires them.
 - Build the presentation. No slide deck exists yet.
 - If the school requires a separate UAT execution sheet, assign the official UAT IDs there.

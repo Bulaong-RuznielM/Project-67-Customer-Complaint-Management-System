@@ -6,7 +6,7 @@ Four documents for the ApexCloud Customer Complaint Management System (CCMS), ve
 |---|---|---|---|
 | Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 | What the business needs, scope, 16 requirements with acceptance criteria, data, risks, approval |
 | Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
-| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 11 | 30 executed test cases, results, defect log, summary, sign-off |
+| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | 30 executed test cases, results, defect log, summary, sign-off |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
 
 ## Source of truth
@@ -28,7 +28,7 @@ Bundang, Angelo is recorded as Business Sponsor and approver. He is not listed a
 ## Before submission
 
 - Check the milestone status table in the BRD. Completed items are marked, and the demo is listed as "Presentation day".
-- Collect the signatures in the BRD, SDD and UAT approval blocks. The UAT notes that signatures are collected on the printed copy.
+- The BRD, SDD and UAT approval tables contain typed names and the document date. Check them before printing. Wet signatures are only needed if the school requires them.
 - If the school requires a separate UAT execution sheet, assign the official UAT IDs there.
 - Check the school's cover requirements (course, section, date) if they differ from the covers used here.
 - Open the DOCX files once in Word to confirm the page count and the table layout before printing.
