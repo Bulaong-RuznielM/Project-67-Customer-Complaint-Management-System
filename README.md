@@ -102,7 +102,7 @@ docs/                    architecture, data model, UAT, editing guide
 Start with [`js/config.js`](js/config.js). It holds the brand name, demo accounts, staff
 code, categories, priorities, statuses, routes and every user-facing message.
 
-For anything else, see [`docs/EDITING.md`](docs/EDITING.md).
+For anything else, see [`docs/EDITING.md`](docs/EDITING.md). For the current project state, the document set and the next actions, see [`docs/PROJECT-STATE.md`](docs/PROJECT-STATE.md).
 
 ---
 
