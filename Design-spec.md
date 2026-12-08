@@ -1,11 +1,11 @@
 # ApexCloud CCMS — Design Specification
 
 **Project:** Project 67 — Customer Complaint Management System (CCMS)
-**Version:** 2.0 (low-fidelity wireframe handoff)
+**Version:** 2.1 (design handoff; implementation v1.0)
 **Date:** 2026-11-29
 **Design source:** Penpot file `New File 1`
 **Behavior reference:** `ApexCloud_Customer-Complaints_Website.html`
-**Status:** Draft — ready for group review. Production stack is still TBD.
+**Status:** Design handoff complete. Version 1.0 is implemented in `CCMS Full Stack/` — see `README.md` and `docs/ARCHITECTURE.md`.
 
 ---
 
@@ -537,7 +537,7 @@ States: default, populated, empty, no-results, validation, error. Include role g
 
 Style: use the production token mapping from the design spec (ApexCloud brand), not the wireframe grays. Typography: Segoe UI / system-ui stack.
 
-Stack: TBD — ask the team before choosing. Suggested endpoints are listed in the design spec; treat them as a starting point, not a mandate.
+Stack: static SPA with a simulated API and browser database (see §17). Suggested endpoints are listed in the design spec; treat them as a starting point, not a mandate.
 
 Acceptance: role-based access works; customers cannot see other customers' tickets; validation messages match; empty and no-results states render; status changes append timeline events; desktop and mobile layouts match the wireframe structure.
 ```
@@ -569,16 +569,21 @@ Use these as UAT scenarios. They map to the teacher templates’ “role and acc
 
 ---
 
-## 17. Open decisions
+## 17. Decisions (resolved)
 
-- Application stack (framework, language, build tooling)
-- Persistence (database, ORM, migrations)
-- Authentication provider and session strategy
-- File storage for attachments
-- Whether the production skin uses the original ApexCloud palette or a new one
-- Deployment target and environment configuration
+The open decisions from the design phase are closed. Version 1.0 is built.
 
-Do not invent these in generated code. Ask the project group first.
+| Decision | Choice | Rationale |
+|---|---|---|
+| Application stack | Zero-build static SPA: HTML, CSS, vanilla JavaScript | No build step, deploys anywhere, and keeps the demo database in the browser where it persists |
+| Persistence | Browser `localStorage` with a simulated relational engine | Survives reloads without a server; resettable seed fixture |
+| Authentication | Simulated session token; salted SHA-256 for self-registered accounts | Demo accounts accept any non-empty password by design |
+| File storage | Attachment metadata only (filename, MIME type, size) | No binary storage in the demo |
+| Production skin | ApexCloud brand tokens from §13 | Small-text colours adjusted for WCAG contrast |
+| Deployment | Vercel static hosting with an SPA rewrite | Live at `project-67-apexcloud-ccms.vercel.app` |
+| Source control | GitHub repository, private | `Project-67-Customer-Complaint-Management-System` |
+
+Implementation notes, layer boundaries and the route table are in `docs/ARCHITECTURE.md`. The editing guide is `docs/EDITING.md`.
 
 ---
 
@@ -586,5 +591,6 @@ Do not invent these in generated code. Ask the project group first.
 
 | Version | Date | Change |
 |---|---|---|
+| 2.1 | 2026-11-29 | Recorded the resolved stack, persistence, auth, storage and deployment decisions; marked v1.0 as implemented |
 | 2.0 | 2026-11-29 | Strict low-fi wireframe rebuild; 11 desktop screens, 5 mobile screens, handoff/spec page, plugin metadata, production token mapping |
 | 1.0 | 2026-11-29 | Initial mid-fidelity Penpot exploration (archived page `CCMS Wireframes`) |

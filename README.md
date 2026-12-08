@@ -83,7 +83,7 @@ css/
 js/
   config.js              ALL editable content and settings
   utils.js               formatting and small helpers
-  router.js              history/hash router
+  router.js              History API router
   api-client.js          the only API surface views use
   db/                    schema, storage engine, seed fixture
   server/                session, validation, services, mock REST API
