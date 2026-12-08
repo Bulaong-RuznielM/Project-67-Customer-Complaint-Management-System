@@ -20,6 +20,7 @@ This file is the handoff for a fresh agent after context compaction. Read it bef
 | Project root | `C:\Users\Admin\Desktop\...\Project 67 - Customer Complaint Management System` |
 | Application | `CCMS Full Stack\` |
 | Documents | `Documents\` |
+| Presentation | `Documents\ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` |
 | Document build sources | `Documents\_build\` |
 | Repository | https://github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System (private) |
 | Live demo | https://project-67-apexcloud-ccms.vercel.app |
@@ -40,9 +41,9 @@ The app is a static single-page application with no build step and no server.
 - Version 1.1 is set in `package.json` (1.1.0), `js/config.js` (`app.version`), the footer, `README.md` and `Design-spec.md`.
 - The app is frozen for the presentation. Do not change behavior without a smoke test and a redeploy.
 
-## 4. Documents
+## 4. Documents and presentation
 
-All four are version 1.1, in DOCX and PDF, and committed under `Documents/` in the repo.
+All four documents are version 1.1, in DOCX and PDF, and committed under `Documents/` in the repo.
 
 | Document | File | Pages |
 |---|---|---|
@@ -51,7 +52,9 @@ All four are version 1.1, in DOCX and PDF, and committed under `Documents/` in t
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
-All four are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
+The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 13:30 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 15. The approved slide plan is `Documents/PPT-PLAN.md`.
+
+All four documents are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
 
 `Documents/README.md` is the index. `Documents/_build/` holds the docx-js sources and screenshots.
 
@@ -124,5 +127,6 @@ Convert to PDF with Word COM. Kill headless `WINWORD` processes first. Use `Save
 
 - Review the documents, especially the UAT results.
 - Check the typed signatures and dates in the BRD, SDD and UAT approval blocks. Wet signatures are only needed if the school requires them.
-- Build the presentation. No slide deck exists yet.
+- Rehearse the presentation. The deck is built; check the speaker notes and the demo handoff.
+- Open the PPTX once in PowerPoint to confirm the fonts, the speaker notes and the QR code against the live URL.
 - If the school requires a separate UAT execution sheet, assign the official UAT IDs there.

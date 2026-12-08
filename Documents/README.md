@@ -1,6 +1,6 @@
 # Project 67 Documents
 
-Four documents for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each is provided as an editable DOCX and a print-ready PDF.
+Four documents and one presentation for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each document is provided as an editable DOCX and a print-ready PDF. The deck is provided as PPTX and PDF.
 
 | Document | File | Pages | Status | Purpose |
 |---|---|---|---|---|
@@ -8,6 +8,14 @@ Four documents for the ApexCloud Customer Complaint Management System (CCMS), ve
 | Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 | Complete | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | Completed | 30 executed test cases, results, defect log, summary, sign-off |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Completed | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
+
+## Presentation
+
+| File | Slides | Run time | Covers |
+|---|---|---|---|
+| `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` | 15 | About 13:30 plus demo | The four documents and the working portal, with speaker notes and a QR code to the live demo |
+
+The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/docs/screenshots/` and opens with the team and the deployed URL.
 
 ## Source of truth
 
@@ -19,7 +27,7 @@ The documents describe the app as built: a static single-page application with a
 
 ## Version
 
-All four documents and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
+All four documents, the presentation and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
 
 ## Sign-off
 
@@ -32,6 +40,7 @@ Bundang, Angelo is recorded as Business Sponsor and approver. He is not listed a
 - If the school requires a separate UAT execution sheet, assign the official UAT IDs there.
 - Check the school's cover requirements (course, section, date) if they differ from the covers used here.
 - Open the DOCX files once in Word to confirm the page count and the table layout before printing.
+- Open the PPTX once in PowerPoint to confirm the fonts, the speaker notes and the QR code. The QR code points to https://project-67-apexcloud-ccms.vercel.app.
 
 ## Regenerating
 
