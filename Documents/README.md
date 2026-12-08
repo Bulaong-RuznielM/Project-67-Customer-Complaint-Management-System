@@ -2,12 +2,12 @@
 
 Four documents for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each is provided as an editable DOCX and a print-ready PDF.
 
-| Document | File | Pages | Purpose |
-|---|---|---|---|
-| Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 | What the business needs, scope, 16 requirements with acceptance criteria, data, risks, approval |
-| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
-| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | 30 executed test cases, results, defect log, summary, sign-off |
-| Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
+| Document | File | Pages | Status | Purpose |
+|---|---|---|---|---|
+| Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 | Complete | What the business needs, scope, 16 requirements with acceptance criteria, data, risks, approval |
+| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 | Complete | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
+| User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | Completed | 30 executed test cases, results, defect log, summary, sign-off |
+| Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Completed | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
 
 ## Source of truth
 

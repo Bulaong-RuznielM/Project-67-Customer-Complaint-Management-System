@@ -51,6 +51,8 @@ All four are version 1.1, in DOCX and PDF, and committed under `Documents/` in t
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
+All four are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
+
 `Documents/README.md` is the index. `Documents/_build/` holds the docx-js sources and screenshots.
 
 ## 5. Audit status
