@@ -21,6 +21,7 @@ This file is the handoff for a fresh agent after context compaction. Read it bef
 | Application | `CCMS Full Stack\` |
 | Documents | `Documents\` |
 | Presentation | `Documents\ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` |
+| Document summary | `Documents\ApexCloud_CCMS_Document_Summary_v1.1.pdf` / `.pptx` |
 | Document build sources | `Documents\_build\` |
 | Repository | https://github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System (private) |
 | Live demo | https://project-67-apexcloud-ccms.vercel.app |
@@ -53,6 +54,8 @@ All four documents are version 1.1, in DOCX and PDF, and committed under `Docume
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
 The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 13:30 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 15. The approved slide plan is `Documents/PPT-PLAN.md`.
+
+The document summary is `ApexCloud_CCMS_Document_Summary_v1.1.pdf` (6 pages, A4 portrait) and `.pptx` (8 slides, 16:9, speaker notes). It condenses the four documents, uses the SDD architecture diagram and one UAT screenshot, and includes the BR-012 trace through all four documents.
 
 All four documents are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
 
@@ -128,5 +131,6 @@ Convert to PDF with Word COM. Kill headless `WINWORD` processes first. Use `Save
 - Review the documents, especially the UAT results.
 - Check the typed signatures and dates in the BRD, SDD and UAT approval blocks. Wet signatures are only needed if the school requires them.
 - Rehearse the presentation. The deck is built; check the speaker notes and the demo handoff.
+- Rehearse the 8-slide document summary if the professor wants a shorter document-only walkthrough.
 - Open the PPTX once in PowerPoint to confirm the fonts, the speaker notes and the QR code against the live URL.
 - If the school requires a separate UAT execution sheet, assign the official UAT IDs there.

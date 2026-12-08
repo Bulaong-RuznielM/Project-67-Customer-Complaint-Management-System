@@ -17,6 +17,15 @@ Four documents and one presentation for the ApexCloud Customer Complaint Managem
 
 The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/docs/screenshots/` and opens with the team and the deployed URL.
 
+## Document summary
+
+| File | Format | Length | Use |
+|---|---|---|---|
+| `ApexCloud_CCMS_Document_Summary_v1.1.pdf` | A4 portrait | 6 pages | Short handout that summarizes the four documents |
+| `ApexCloud_CCMS_Document_Summary_v1.1.pptx` | 16:9 | 8 slides | Short presentation version, with speaker notes |
+
+Both versions cover the same facts. They include the SDD architecture diagram and one UAT screenshot, and close with what is complete and what is deferred.
+
 ## Source of truth
 
 - Application: `..\CCMS Full Stack\`
@@ -27,7 +36,7 @@ The documents describe the app as built: a static single-page application with a
 
 ## Version
 
-All four documents, the presentation and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
+All four documents, the presentation, the document summary and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
 
 ## Sign-off
 
@@ -41,6 +50,7 @@ Bundang, Angelo is recorded as Business Sponsor and approver. He is not listed a
 - Check the school's cover requirements (course, section, date) if they differ from the covers used here.
 - Open the DOCX files once in Word to confirm the page count and the table layout before printing.
 - Open the PPTX once in PowerPoint to confirm the fonts, the speaker notes and the QR code. The QR code points to https://project-67-apexcloud-ccms.vercel.app.
+- Open the summary PDF and the 8-slide summary PPTX once to confirm the page breaks and the screenshot captions.
 
 ## Regenerating
 
