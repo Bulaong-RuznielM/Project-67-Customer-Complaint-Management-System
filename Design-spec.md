@@ -1,11 +1,11 @@
 # ApexCloud CCMS — Design Specification
 
 **Project:** Project 67 — Customer Complaint Management System (CCMS)
-**Version:** 2.1 (design handoff; implementation v1.0)
+**Version:** 2.2 (design handoff; implementation v1.1)
 **Date:** 2026-11-29
 **Design source:** Penpot file `New File 1`
 **Behavior reference:** `ApexCloud_Customer-Complaints_Website.html`
-**Status:** Design handoff complete. Version 1.0 is implemented in `CCMS Full Stack/` — see `README.md` and `docs/ARCHITECTURE.md`.
+**Status:** Design handoff complete. Version 1.1 is implemented in `CCMS Full Stack/` — see `README.md` and `docs/ARCHITECTURE.md`.
 
 ---
 
@@ -571,7 +571,7 @@ Use these as UAT scenarios. They map to the teacher templates’ “role and acc
 
 ## 17. Decisions (resolved)
 
-The open decisions from the design phase are closed. Version 1.0 is built.
+The open decisions from the design phase are closed. Version 1.1 is built.
 
 | Decision | Choice | Rationale |
 |---|---|---|
@@ -591,6 +591,7 @@ Implementation notes, layer boundaries and the route table are in `docs/ARCHITEC
 
 | Version | Date | Change |
 |---|---|---|
+| 2.2 | 2026-11-29 | Aligned the implementation version with the app footer and package version (v1.1) |
 | 2.1 | 2026-11-29 | Recorded the resolved stack, persistence, auth, storage and deployment decisions; marked v1.0 as implemented |
 | 2.0 | 2026-11-29 | Strict low-fi wireframe rebuild; 11 desktop screens, 5 mobile screens, handoff/spec page, plugin metadata, production token mapping |
 | 1.0 | 2026-11-29 | Initial mid-fidelity Penpot exploration (archived page `CCMS Wireframes`) |

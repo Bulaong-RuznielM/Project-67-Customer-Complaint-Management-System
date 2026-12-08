@@ -9,6 +9,7 @@ build step, and no external service. The database persists in `localStorage`.
 
 **Repository:** <https://github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System> (private)
 **Live demo:** <https://project-67-apexcloud-ccms.vercel.app>
+**Version:** 1.1
 
 That trade-off is deliberate. Vercel's filesystem is read-only and resets between
 requests, so a fake database on a serverless host would lose data. Keeping the demo

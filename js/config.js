@@ -13,6 +13,7 @@
     /* ---------- Brand ---------- */
     app: {
       brand: 'ApexCloud',
+      version: '1.1',
       company: 'ApexCloud Solutions Inc.',
       product: 'Customer Complaint Management System',
       tagline: 'Sign in to manage your cloud experience',
