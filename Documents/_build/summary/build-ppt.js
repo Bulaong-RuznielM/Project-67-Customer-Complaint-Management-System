@@ -477,7 +477,7 @@ pres.defineSlideMaster({
     "Daily: production URL, latest deploy, both demo logins, one submit and one status change.",
     "Rollback: Vercel Instant Rollback to the previous production deployment.",
     "Backup: manual localStorage export; no automatic backup.",
-    "Logs: one hour on Hobby. No native uptime alerts."
+    "Logs: one hour on Hobby."
   ];
   ops.forEach((item, index) => {
     txt(s, "·  " + item, { x: 8.15, y: 1.9 + index * 0.55, w: 4.6, h: 0.5, fontSize: 8.8, color: C.muted });
@@ -494,7 +494,7 @@ pres.defineSlideMaster({
     txt(s, "·  " + item, { x: 8.15, y: 4.55 + index * 0.3, w: 4.6, h: 0.24, fontSize: 9, color: C.muted });
   });
 
-  txt(s, "Support hours: Mon to Fri, 09:00 to 17:00. No out-of-hours cover. Targets apply during support hours.", {
+  txt(s, "Support hours: Mon to Fri, 09:00 to 17:00. Targets apply inside them.", {
     x: 0.55, y: 5.9, w: 12.2, h: 0.25,
     fontSize: 9, color: C.muted
   });

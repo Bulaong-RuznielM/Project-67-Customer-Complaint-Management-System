@@ -5,7 +5,7 @@ Four documents and one presentation for the ApexCloud Customer Complaint Managem
 | Document | File | Pages | Status | Purpose |
 |---|---|---|---|---|
 | Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 | Complete | What the business needs, scope, 16 requirements with acceptance criteria, data, risks, approval |
-| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 | Complete | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
+| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Complete | Architecture, components, data model, APIs, workflows, NFR design, deployment, traceability, screenshots |
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | Completed | 30 executed test cases, results, defect log, summary, sign-off |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Completed | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
 
