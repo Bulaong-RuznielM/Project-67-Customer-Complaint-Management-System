@@ -561,7 +561,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
     x: 0.55, y: 3.53, w: 5.6, h: 0.7, fontSize: 12, color: C.ink, lineSpacing: 17
   });
 
-  txt(s, "If the network fails, slides 5 to 9 carry the same story.", {
+  txt(s, "If the network fails, slides 5 to 10 carry the same story.", {
     x: 0.55, y: 4.6, w: 5.6, h: 0.4, fontSize: 11.5, color: C.muted
   });
 
