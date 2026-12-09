@@ -301,9 +301,9 @@ pres.defineSlideMaster({
     autoPage: false
   });
 
-  txt(s, "22", { x: 9.1, y: 3.65, w: 1.0, h: 0.5, fontSize: 28, bold: true, color: C.navy });
+  txt(s, "12", { x: 9.1, y: 3.65, w: 1.0, h: 0.5, fontSize: 28, bold: true, color: C.navy });
   txt(s, "Must-have", { x: 9.75, y: 3.78, w: 2.6, h: 0.25, fontSize: 10.5, bold: true, color: C.ink });
-  txt(s, "8", { x: 9.1, y: 4.25, w: 1.0, h: 0.35, fontSize: 18, bold: true, color: C.steel });
+  txt(s, "4", { x: 9.1, y: 4.25, w: 1.0, h: 0.35, fontSize: 18, bold: true, color: C.steel });
   txt(s, "Should or Could", { x: 9.75, y: 4.3, w: 2.6, h: 0.25, fontSize: 10, color: C.ink });
 
   s.addShape(pres.ShapeType.rect, {
@@ -311,7 +311,7 @@ pres.defineSlideMaster({
     fill: { color: C.navy }, line: { color: C.navy, width: 0 }
   });
   s.addShape(pres.ShapeType.rect, {
-    x: 11.8, y: 4.78, w: 0.98, h: 0.16,
+    x: 11.86, y: 4.78, w: 0.92, h: 0.16,
     fill: { color: C.ice }, line: { color: C.ice, width: 0 }
   });
 
@@ -320,7 +320,7 @@ pres.defineSlideMaster({
   });
 
   source(s, "Source: BRD §4, §6 and §7.");
-  notes(s, "The BRD fixes the problem, the scope and 16 requirements. 22 are Must-have; 8 are Should or Could. The six groups are the same groups used in the SDD and UAT. Ten non-functional requirements sit behind them.");
+  notes(s, "The BRD fixes the problem, the scope and 16 requirements. 12 are Must-have, 3 Should and 1 Could. The six groups are the same groups used in the SDD and UAT. Ten non-functional requirements sit behind them.");
 }
 
 /* ---------- 4. SDD ---------- */
