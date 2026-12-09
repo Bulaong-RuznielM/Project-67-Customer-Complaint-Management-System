@@ -8,6 +8,7 @@
   const CCMS = (global.CCMS = global.CCMS || {});
   const U = CCMS.Utils;
   const KEY = 'apexcloud.ccms.session.v1';
+  let usingMemory = false;
 
   function readRaw() {
     try {
@@ -32,8 +33,10 @@
     write: function (session) {
       try {
         global.localStorage.setItem(KEY, JSON.stringify(session));
+        usingMemory = false;
       } catch (error) {
         /* Storage may be unavailable; the in-memory session still works. */
+        usingMemory = true;
         CCMS.Session._memory = session;
       }
       return session;
@@ -48,17 +51,17 @@
         issuedAt: Date.now(),
         expiresAt: Date.now() + ttl
       };
-      CCMS.Session._memory = session;
       return CCMS.Session.write(session);
     },
 
     clear: function () {
       CCMS.Session._memory = null;
+      usingMemory = false;
       try { global.localStorage.removeItem(KEY); } catch (error) { /* ignore */ }
     },
 
     currentUser: function (db) {
-      const session = CCMS.Session.read() || CCMS.Session._memory;
+      const session = usingMemory ? CCMS.Session._memory : CCMS.Session.read();
       if (!session) return null;
       const user = db.table('users').byId(session.userId);
       if (!user) {

@@ -49,11 +49,11 @@ All four documents are version 1.1, in DOCX and PDF, and committed under `Docume
 | Document | File | Pages |
 |---|---|---|
 | Business Requirements | `BRD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 15 |
-| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 18 |
+| Software Design | `SDD_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
-The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 13:30 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 15. The approved slide plan is `Documents/PPT-PLAN.md`.
+The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 15:00 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 15. The approved slide plan is `Documents/PPT-PLAN.md`.
 
 The document summary is `ApexCloud_CCMS_Document_Summary_v1.1.pdf` (6 pages, A4 portrait) and `.pptx` (8 slides, 16:9, speaker notes). It condenses the four documents, uses the SDD architecture diagram and one UAT screenshot, and includes the BR-012 trace through all four documents.
 
@@ -63,20 +63,36 @@ All four documents are marked Complete or Completed. The open questions in the B
 
 ## 5. Audit status
 
-An independent audit checked all four documents against the repo and the templates. The critical and major findings were fixed:
+A full audit re-verified every document, the deck and the summary against the application, the live deployment and each other. It raised 56 findings and fixed all of them: 2 S1, 20 S2, 25 S3, 9 S4. One candidate finding was rejected after its arithmetic failed.
 
-- Ticket format corrected to `{category}-YYYY-NNNN` with real examples.
-- UAT dates replaced "Today"; a reset was added before the stats case; closed-ticket counts corrected; the forced empty state is labelled as a preview; Must-have count corrected to 22; the UAT-011 double-count is explained.
-- SDD gained the missing Goals, Users, Assumptions and Constraints, NFR rows in the traceability matrix, a "Depends on" column, a "Version" column, and honest NFR evidence language.
-- BRD gained the missing validation messages, milestone status instead of TBD, a risk owner column, and the corrected TOC, tense, sponsor title and open question.
-- Support now has Bundang as business owner, the tester in contacts, monitoring marked "not enabled" or "not configured" where true, a corrected promotion table, hardware and software dependency rows, and an environment-specific column.
-- UAT defect table has a Test ID column.
+What changed:
 
-Remaining minor items:
+- Session storage: the SDD, the Support Document and `docs/DATA-MODEL.md` now describe five used snapshot tables plus the separate `apexcloud.ccms.session.v1` key, instead of presenting `sessions` as a snapshot table.
+- UAT-025 records its dependency on UAT-024 and the correct cumulative stats: Open 0, In Progress 3, Resolved 0, Critical 1.
+- Support login troubleshooting no longer blames the staff code; the request-log entry says "the newest 12 are shown".
+- SDD category labels carry the full "Issues" names; the list route no longer claims a 403 it cannot return; the events route lists attachments; the component "Depends on" cells are corrected.
+- Deck: `/register` corrected to `/signup`; the pre-UAT defects are cited to UAT 5.2 instead of the Support Document; source lines corrected; the "22 Must-have" figures are labelled as test cases.
+- Summary: "22 must-have" corrected to 12 Must / 3 Should / 1 Could for the requirement set; the staff-detail screenshot is relabelled as the pre-change state; NFRs are no longer described as having acceptance criteria.
+- Markdown: the billing search recipe, the `CAT-` ticket shorthand, the "sessions 1" inspector count and the script paths in `docs/EDITING.md` are corrected.
+- `uat-toc.json` and `support-toc.json` corrected so every printed contents page matches the rebuilt PDF.
+- UAT-001 now covers logout and UAT-012 covers clear-on-input. Both were re-executed against the app and pass.
 
-- UAT cases do not have a separate Preconditions column. A general note plus the reset step covers it.
-- UAT defect rows do not carry a date. They are marked "Pre-UAT".
-- BRD milestones show "Completed" and "Presentation day" rather than calendar dates.
+Layout: the SDD grew from 18 to 19 pages. BRD 15, SDD 19, UAT 12, Support 19, deck 15, summary 6. Every page-count claim in the README, this file, the summary deck and the summary PDF was updated.
+
+Program changes, approved and verified live:
+
+- `.vercelignore` excludes `Documents/`, so the live site no longer publishes the document set or its build sources.
+- Complaint name and email are read-only, matching the technical specification.
+- Cross-tab logout no longer resurrects a stale session; lookup works in the forced-empty preview; same-minute timeline events sort correctly; the empty tab strip no longer renders on the login screen.
+
+Known and accepted:
+
+- The four approval blocks carry one shared rebuild date.
+- Course templates were not available, so template compliance is unverified.
+- No Lighthouse report exists; accessibility is now stated as a target, not an achieved score.
+- Firefox, Safari, real devices and screen readers remain untested, and both documents say so.
+
+Artifacts from the audit live in `_audit/` at the project root and are not committed.
 
 ## 6. Run and deploy
 

@@ -9,7 +9,7 @@ const C = require("./sdd.content.js");
 const SHOTS = path.join(__dirname, "screenshots");
 
 const DEPENDS = [
-  "Browser", "Views", "UI kit, API client", "Components", "Mock API",
+  "Browser", "Browser / History API", "UI kit, API client", "Utils + DOM", "Mock API",
   "Services, DB engine", "DB engine", "Schema", "None", "DB engine",
   "None", "Browser", "None", "GitHub", "None"
 ];
@@ -69,7 +69,7 @@ async function build() {
     K.bullet("NFR-xxx is a non-functional requirement from the BRD."),
     K.bullet("RULE-xx is a business rule implemented in the code."),
     K.bullet("UAT-xxx is the acceptance test that verifies the requirement."),
-    K.bullet("Section 8 maps every requirement to a design section, a component and a UAT case.")
+    K.bullet("Section 8 maps every requirement to a design section and a component, and to a UAT case where one applies.")
   );
 
   /* 2 */
@@ -139,11 +139,11 @@ async function build() {
     K.h2("4.1 Component design"),
     K.table(["Component", "Purpose", "Inputs", "Outputs"], C.componentDesign, [2200, 4200, 2200, 1480]),
     K.h2("4.2 Data model"),
-    K.p("The database is a JSON snapshot with six tables. The engine enforces primary keys and unique fields, and supports transactions with rollback."),
+    K.p("The database is a JSON snapshot with five used tables. The engine enforces primary keys and unique fields, and supports transactions with rollback. The live session is held separately under apexcloud.ccms.session.v1, outside the snapshot."),
     K.table(["Entity", "Key fields", "Notes"], C.entities, [1800, 5600, 2680]),
     K.p("Enumerations", { bold: true, before: 120, after: 80 }),
     K.table(["Set", "Values"], [
-      ["Category", "ACC Account and Login · FIL File Upload and Download · STR Storage and File Management · BAK Backup and Recovery · BIL Billing and Subscription"],
+      ["Category", "ACC Account and Login Issues · FIL File Upload and Download Issues · STR Storage and File Management Issues · BAK Backup and Recovery Issues · BIL Billing and Subscription Issues"],
       ["Priority", "Low · Normal · High · Critical"],
       ["Status", "Open · In Progress · Resolved · Closed"],
       ["Role", "customer · staff"]
@@ -157,7 +157,7 @@ async function build() {
     K.numbered("The API validates the field shapes and looks up the user by email, case-insensitively.", "wf1"),
     K.numbered("Demo accounts accept any non-empty password; self-registered accounts are verified against the salted hash.", "wf1"),
     K.numbered("On success the session is created with an 8-hour expiry and the user is sent to the role landing screen.", "wf1"),
-    K.numbered("On failure the API returns 401 and the login error state is shown. No session is created.", "wf1"),
+    K.numbered("On failure the API returns 400 for an invalid input shape or 401 for unknown credentials, and the login error state is shown. No session is created.", "wf1"),
     K.h3("4.4.2 Submit a complaint"),
     K.numbered("The customer opens the form, which is prefilled with name, email and company.", "wf2"),
     K.numbered("The browser validates required fields, email format, the 20-character description minimum and consent.", "wf2"),
@@ -208,7 +208,7 @@ async function build() {
     K.h1("6. Deployment, Testing and Rollout"),
     K.p("Deployment is a Git push. The repository is linked to Vercel, so a push to main builds the static site and publishes it to the production URL. There is no build command and no output directory; vercel.json forces the static preset and rewrites unknown paths to index.html."),
     K.p("Testing combines manual UAT against the BRD acceptance criteria, Lighthouse checks for accessibility and best practices, and a smoke test after each deployment. The UAT document records the cases and results."),
-    K.p("Rollout is a single production deployment for the presentation. The team verifies the three roles on the live URL before the demo."),
+    K.p("Rollout is a single production deployment for the presentation. The team verifies both roles on the live URL before the demo."),
     K.h2("6.1 Environments"),
     K.table(["Environment", "Purpose", "Location", "Data used", "Access"], C.environments, [1700, 2400, 3000, 1800, 1180]),
     K.h2("6.2 Release checklist"),
@@ -251,7 +251,7 @@ async function build() {
     K.h2("9.1 Glossary"),
     K.table(["Term", "Definition"], C.glossary, [2400, 7680]),
     K.h2("9.2 Screens"),
-    K.p("The figures below are captured from the production build at 1440 × 1024, with the mobile view at 393 × 852."),
+    K.p("The figures below are captured from the production build at 1440 × 1024, with the mobile view at 393 × 852. This appendix illustrates a subset of the screens; Design-spec.md defines all eleven SCR identifiers."),
     ...K.figure(path.join(SHOTS, "login.png"), 560, 398, "Figure 2. SCR-01 Login, guest state."),
     ...K.figure(path.join(SHOTS, "submit.png"), 560, 398, "Figure 3. SCR-02 Submit a Complaint, prefilled for the signed-in customer."),
     ...K.figure(path.join(SHOTS, "complaints.png"), 560, 398, "Figure 4. SCR-03 My Complaints, scoped to the signed-in customer."),

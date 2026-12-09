@@ -96,7 +96,7 @@ module.exports = {
     ["Ticket", "id, ticketNumber, category, subject, description, priority, status, customerId, company, receivedAt, updatedAt", "Ticket number unique; customerId references User; status drives the queue"],
     ["TicketEvent", "id, ticketId, at, actorId, type, message", "Ticket reference; ordered by at"],
     ["Attachment", "id, ticketId, filename, mime, size, url", "Metadata only; url is null"],
-    ["Session", "token, userId, role, issuedAt, expiresAt", "Token is the primary key; 8-hour expiry"],
+    ["Session", "token, userId, role, issuedAt, expiresAt", "Separate key apexcloud.ccms.session.v1, outside the snapshot; 8-hour expiry"],
     ["Counter", "name, value", "Supplies the next ticket sequence"]
   ],
 
@@ -105,10 +105,10 @@ module.exports = {
     ["POST", "/api/auth/signup", "Public", "role, name, email, password, company or staffCode", "user", "400 validation, 409 duplicate email"],
     ["POST", "/api/auth/logout", "Session", "None", "ok", "401 no session"],
     ["GET", "/api/auth/me", "Session", "None", "user", "401 no session"],
-    ["GET", "/api/tickets", "Session", "search, status, category", "tickets, stats", "401, 403"],
+    ["GET", "/api/tickets", "Session", "search, status, category", "tickets, stats", "401 no session"],
     ["POST", "/api/tickets", "Customer", "name, email, company, category, subject, priority, description, consent, attachment", "ticket", "400 validation, 403 wrong role"],
     ["GET", "/api/tickets/:id", "Session", "Ticket id or number", "ticket, events, attachments", "404 not found or not owned"],
-    ["GET", "/api/tickets/:id/events", "Session", "Ticket id or number", "ticket, events", "404"],
+    ["GET", "/api/tickets/:id/events", "Session", "Ticket id or number", "ticket, events, attachments", "404"],
     ["PATCH", "/api/tickets/:id/status", "Staff", "status", "ticket, changed", "400 unknown status, 403 wrong role, 404 missing"]
   ],
 
@@ -138,7 +138,7 @@ module.exports = {
     ["Wrong staff code", "Code does not equal APEX2026", "Reject the signup", "Invalid Staff Authorization Code. (Hint: APEX2026)"],
     ["Invalid login", "No matching user or wrong password", "Return 401; no session", "Invalid email or password. Try again or use a demo account."],
     ["Other customer's ticket", "Ticket owner differs from session user", "Return 404, not 403", "No complaint found with that reference number tied to your account."],
-    ["Unknown status", "Value not in the status list", "Reject the update", "Unknown status: <value>."]
+    ["Unknown status", "Value not in the status list", "Reject the update", "Unknown status: <value>"]
   ],
 
   config: [
@@ -156,7 +156,7 @@ module.exports = {
 
   nfrTargets: [
     ["NFR-001", "Security and access", "Role checks on every route and API call; salted SHA-256; 8-hour session; HTTPS", "Guards in app.js and api.js; auth-service.js", "UAT-008 to UAT-010; code review"],
-    ["NFR-002", "Performance", "110–260 ms simulated latency; first load under 2 s; filters under 1 s", "Small static assets; debounced search; client-side filtering", "Manual timing during UAT; no formal load test"],
+    ["NFR-002", "Performance", "110–260 ms simulated latency; first load under 2 s; filters under 1 s", "Small static assets; debounced search; client-side filtering", "Latency is by construction (110-260 ms); timings were not measured during UAT; no formal load test"],
     ["NFR-003", "Compliance and audit", "Creation and status changes record actor and timestamp", "ticket_events table", "UAT-024"],
     ["NFR-004", "Availability", "99.5% target during the demo; no formal SLA", "Vercel static hosting; local fallback", "Deployment status"],
     ["NFR-005", "Accessibility", "Keyboard operable; visible focus; labelled controls", "Semantic HTML, focus styles, aria attributes", "Lighthouse run during development; not repeated in UAT"],
@@ -171,7 +171,7 @@ module.exports = {
     ["Sensitive data", "Demo accounts and fictional complaint records. No real customer data is permitted."],
     ["Encryption in transit", "HTTPS is provided by Vercel for the production URL."],
     ["Encryption at rest", "None. localStorage stores plain JSON. This is a stated demo limitation."],
-    ["Credential handling", "Seeded demo accounts accept any non-empty password by design. Self-registered passwords are salted and hashed with SHA-256. No secrets are stored in the repository."],
+    ["Credential handling", "Seeded demo accounts accept any non-empty password by design. Self-registered passwords are salted and hashed with SHA-256. No real secrets are stored; the demo staff code APEX2026 is intentionally public in the repository and the UI."],
     ["Retention and disposal", "Data stays in the browser until the user clears site data or presses Reset demo data. There is no server-side retention."],
     ["Access to source and hosting", "GitHub and Vercel accounts are limited to team members; two-factor authentication is recommended."]
   ],

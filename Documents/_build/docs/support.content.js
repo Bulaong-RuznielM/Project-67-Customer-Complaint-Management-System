@@ -3,7 +3,7 @@
 module.exports = {
   systemDetails: [
     ["System name", "ApexCloud Customer Complaint Management System (CCMS)"],
-    ["Business owner", "Bundang, Angelo — Business Sponsor"],
+    ["Business sponsor", "Bundang, Angelo"],
     ["Project manager", "Bulaong, Ruzniel"],
     ["Technical owner", "Chan, Camille Meirou — Developer"],
     ["Environments", "Development: http://localhost:3000 · Production: https://project-67-apexcloud-ccms.vercel.app"],
@@ -25,7 +25,7 @@ module.exports = {
   components: [
     ["Static site", "Serves the HTML, CSS and JavaScript", "Vercel", "Developer"],
     ["Mock API", "Route table, auth checks, latency and request log", "Browser", "Developer"],
-    ["localStorage database", "Stores users, tickets, events and sessions", "Browser", "Developer"],
+    ["localStorage database", "Stores users, tickets, ticket events, attachments and counters; the session is held separately in apexcloud.ccms.session.v1", "Browser", "Developer"],
     ["GitHub repository", "Source control and deploy trigger", "GitHub", "Project manager"],
     ["Vercel project", "Builds and serves the production site", "Vercel", "Project manager"]
   ],
@@ -74,7 +74,7 @@ module.exports = {
     ["Blank page after deploy", "Failed build, missing asset or a JavaScript error", "Open the Vercel deployment, check the build log, open the console, then roll back if the build failed", "Tier 3"],
     ["Deep link returns 404", "The SPA rewrite is missing or the deployment is stale", "Check that vercel.json contains the catch-all rewrite to index.html, then redeploy", "Tier 3"],
     ["Stale site after a push", "Auto-assignment is off after a rollback, or the browser cached the old page", "Compare the production commit with main, promote the latest deployment, hard reload", "Tier 2 / 3"],
-    ["Login fails", "Wrong email, wrong role, wrong password, or the staff code is mistyped", "Confirm the demo email, use Autofill, check APEX2026, then clear the session and retry", "Tier 1 / 2"],
+    ["Login fails", "Wrong email or password, or no such account", "Confirm the demo email, use Autofill, then clear the session and retry. The staff code affects staff sign-up only.", "Tier 1 / 2"],
     ["Data disappeared", "Browser storage was cleared, a different browser profile is in use, or the tab is incognito", "Confirm the origin, restore a saved export if one exists, otherwise reset to seed", "Tier 1"],
     ["Filters return nothing", "A search term or filter is still applied", "Clear Filters, remove spaces, check the status and category", "Tier 1"],
     ["Status change does not save", "A console error, a full storage quota, or a stale tab", "Reload, check the console, export and reset if storage is full", "Tier 2"],
@@ -98,7 +98,7 @@ module.exports = {
     ["Vercel Speed Insights", "Core Web Vitals, if enabled", "Not enabled"],
     ["UptimeRobot (free)", "HTTP keyword check every 5 minutes, if configured", "Not configured; recommended"],
     ["Browser console", "JavaScript errors during manual checks", "Manual"],
-    ["Mock API request log", "Last 40 requests, visible with Ctrl+Shift+D", "Manual"]
+    ["Mock API request log", "Last 40 requests are kept; the newest 12 are shown with Ctrl+Shift+D", "Manual"]
   ],
 
   logLocations: [
@@ -113,7 +113,7 @@ module.exports = {
   backupSteps: [
     "Open the production URL and sign in.",
     "Open the browser developer tools and select Console.",
-    "Run copy(JSON.stringify(CCMS.db.snapshot())) to copy the database, or create a Blob download.",
+    "Create a Blob download of CCMS.db.snapshot(). In Chrome or Edge you can also run copy(JSON.stringify(CCMS.db.snapshot())) in the console; that helper does not exist in Firefox.",
     "Paste the JSON into a file named ccms-backup-YYYY-MM-DD.json.",
     "Store it outside the repository, with access limited to the team.",
     "Record the date and the commit in the support log."
@@ -144,7 +144,7 @@ module.exports = {
     ["GitHub", "Private repository. Project manager is admin, developer has write access, BA, tester and support have read access. Two-factor authentication is required."],
     ["Vercel", "One project owner with two-factor authentication. No shared passwords. Only the owner promotes or rolls back a deployment."],
     ["Application roles", "Guest, customer and staff. Staff registration requires APEX2026. Demo accounts accept any non-empty password."],
-    ["Secrets", "No API keys or secrets are stored in the repository. The app has no server-side secrets."],
+    ["Secrets", "No API keys or real secrets are stored. The demo staff code APEX2026 is intentionally public in the repository and the UI. The app has no server-side secrets."],
     ["Offboarding", "Remove the collaborator, rotate the staff code if it was shared, and review Vercel access."]
   ],
 
@@ -172,7 +172,7 @@ module.exports = {
     ["Version", "1.1"],
     ["Intended users", "ApexCloud customers and support staff"],
     ["Access URL", "https://project-67-apexcloud-ccms.vercel.app"],
-    ["Supported browsers", "Current Chrome, Edge, Firefox and Safari on desktop; Chrome and Safari on mobile"],
+    ["Supported browsers", "Chromium browsers tested (Chrome and Edge). Firefox and Safari are untested; their layout is checked by CSS inspection only."],
     ["Data", "Demo data only. Do not enter real customer information."]
   ],
 
@@ -209,6 +209,7 @@ module.exports = {
   ],
 
   messages: [
+    ["Full name is required.", "The name field is empty.", "Enter the customer's full name."],
     ["Enter a valid email address.", "The email format is wrong.", "Correct the email."],
     ["Select a complaint category.", "No category is selected.", "Choose one of the five categories."],
     ["Subject is required.", "The subject is empty.", "Enter a short summary."],
@@ -220,7 +221,9 @@ module.exports = {
     ["Password must be at least 8 characters.", "The password is too short.", "Use 8 or more characters."],
     ["You have not submitted any complaints yet.", "The customer has no tickets.", "Use Submit a Complaint."],
     ["No complaint found with that reference number tied to your account.", "Lookup miss or another customer's ticket.", "Check the reference and the account."],
-    ["No complaints match these filters.", "Staff filters match nothing.", "Use Clear Filters."]
+    ["No complaints match these filters.", "Staff filters match nothing.", "Use Clear Filters."],
+    ["Please enter a ticket ID.", "Look Up was pressed with an empty field.", "Type a reference first."],
+    ["Please fix the highlighted fields before submitting.", "Submit was blocked by validation.", "Correct the highlighted fields."]
   ],
 
   tips: [
@@ -296,7 +299,7 @@ module.exports = {
     ["Project manager", "Bulaong, Ruzniel", "Calls the backout"],
     ["Developer", "Chan, Camille Meirou", "Executes the rollback"],
     ["Support", "Banquiray, Gian Freddie", "Verifies the restored site"],
-    ["Business owner", "Bundang, Angelo", "Confirms the impact"]
+    ["Business sponsor", "Bundang, Angelo", "Confirms the impact"]
   ],
 
   backoutSteps: [
@@ -342,7 +345,7 @@ module.exports = {
     ["Developer", "Chan, Camille Meirou", "Builds, tests and documents the release"],
     ["QA / UAT coordinator", "Sanchez, Daphne", "Confirms testing and sign-off"],
     ["Support lead", "Banquiray, Gian Freddie", "Confirms support readiness"],
-    ["Business owner", "Bundang, Angelo", "Approves scope and timing"]
+    ["Business sponsor", "Bundang, Angelo", "Approves scope and timing"]
   ],
 
   releaseProcess: [

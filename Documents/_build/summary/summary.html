@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ApexCloud CCMS - Document Summary v1.1</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #141200;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9.6pt;
+    line-height: 1.45;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 18mm 14mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #ffffff;
+  }
+  .page:last-child { page-break-after: auto; }
+  .cover {
+    padding: 0;
+    background: #274C77;
+    color: #ffffff;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    border-bottom: 0.4pt solid #D1D9E0;
+    padding-bottom: 3mm;
+    margin-bottom: 8mm;
+  }
+  .mark {
+    width: 6mm;
+    height: 6mm;
+    background: #274C77;
+    color: #A3CEF1;
+    font-weight: bold;
+    font-size: 10pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .top .left {
+    font-size: 7.2pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5C6B7A;
+  }
+  .top .right {
+    margin-left: auto;
+    font-size: 7.2pt;
+    color: #5C6B7A;
+  }
+  h1 {
+    font-size: 26pt;
+    line-height: 1.1;
+    color: #274C77;
+    margin: 0 0 3mm;
+    font-weight: bold;
+  }
+  .intro {
+    font-size: 10.2pt;
+    color: #5C6B7A;
+    line-height: 1.5;
+    margin: 0 0 7mm;
+    max-width: 165mm;
+  }
+  .foot {
+    position: absolute;
+    left: 18mm;
+    right: 18mm;
+    bottom: 8mm;
+    border-top: 0.4pt solid #D1D9E0;
+    padding-top: 2mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #5C6B7A;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  th {
+    background: #274C77;
+    color: #ffffff;
+    text-align: left;
+    padding: 2.3mm;
+    font-size: 7.3pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+  td {
+    border-bottom: 0.4pt solid #D1D9E0;
+    padding: 2.3mm 2.4mm;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .muted { color: #5C6B7A; }
+  .navy { color: #274C77; }
+  .bold { font-weight: bold; }
+  .small { font-size: 7.5pt; }
+  .label {
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6096BA;
+    font-weight: bold;
+    margin-bottom: 2mm;
+  }
+
+  /* cover */
+  .cover-inner {
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    top: 20mm;
+    bottom: 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover-top { display: flex; align-items: center; gap: 4mm; }
+  .cover-mark {
+    width: 13mm;
+    height: 13mm;
+    background: #A3CEF1;
+    color: #274C77;
+    font-size: 22pt;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-kicker {
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    color: #A3CEF1;
+    font-weight: bold;
+  }
+  .cover h1 {
+    color: #ffffff;
+    font-size: 36pt;
+    line-height: 1.08;
+    margin: 34mm 0 0;
+    max-width: 165mm;
+  }
+  .cover .sub {
+    color: #A3CEF1;
+    font-size: 13pt;
+    line-height: 1.45;
+    margin-top: 8mm;
+    max-width: 160mm;
+  }
+  .cover .docline {
+    color: #ffffff;
+    font-size: 8.5pt;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    margin-top: 9mm;
+  }
+  .cover .abstract {
+    color: #E7ECEF;
+    font-size: 9pt;
+    line-height: 1.55;
+    margin-top: 6mm;
+    max-width: 150mm;
+  }
+  .cover .team {
+    display: flex;
+    gap: 5mm;
+    margin-top: 18mm;
+  }
+  .cover .team > div { flex: 1; }
+  .cover .team .name { font-size: 7pt; font-weight: bold; color: #ffffff; white-space: nowrap; }
+  .cover .team .role { font-size: 7pt; color: #A3CEF1; margin-top: 1.2mm; }
+  .cover .bottom {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 0.4pt solid rgba(255,255,255,0.3);
+    padding-top: 4mm;
+    font-size: 7.5pt;
+    color: #E7ECEF;
+  }
+
+  /* page 2 chain */
+  .chain { display: flex; align-items: flex-start; margin: 8mm 0 10mm; }
+  .chain .step { flex: 1; padding-right: 5mm; }
+  .chain .step:last-child { padding-right: 0; }
+  .chain .doc { font-size: 22pt; font-weight: bold; color: #274C77; line-height: 1; }
+  .chain .verb { font-size: 6.8pt; letter-spacing: 0.12em; color: #6096BA; font-weight: bold; margin-top: 2.5mm; }
+  .chain .q { font-size: 9.6pt; color: #141200; margin-top: 2mm; line-height: 1.4; }
+  .chain .meta { font-size: 7.6pt; color: #5C6B7A; margin-top: 3mm; }
+  .chain .arrow { width: 6mm; text-align: center; color: #6096BA; font-size: 12pt; padding-top: 2mm; }
+  .connect { display: flex; gap: 8mm; margin-top: 2mm; }
+  .connect > div { flex: 1; }
+  .connect .k { font-size: 8.4pt; font-weight: bold; color: #274C77; }
+  .connect .v { font-size: 8.4pt; color: #5C6B7A; margin-top: 1.5mm; line-height: 1.45; }
+  .trace {
+    background: #F4F7F9;
+    padding: 5mm 6mm;
+    margin-top: 8mm;
+  }
+  .trace .line { font-size: 13pt; color: #274C77; font-weight: bold; }
+  .trace .note { font-size: 8.3pt; color: #5C6B7A; margin-top: 2mm; }
+  .reading { margin-top: 6mm; border-top: 0.4pt solid #D1D9E0; padding-top: 3mm; }
+  .reading .k { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 2mm; }
+  .reading p { margin: 0 0 1.8mm; font-size: 8pt; color: #5C6B7A; line-height: 1.45; }
+
+  /* page 3 BRD */
+  .problem { background: #F4F7F9; padding: 4mm 5mm; font-size: 9pt; line-height: 1.5; }
+  .problem .k { font-size: 6.8pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 1.5mm; }
+  .scope { display: flex; gap: 8mm; margin: 5mm 0 6mm; }
+  .scope > div { flex: 1; }
+  .scope .k { font-size: 6.8pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 2mm; }
+  .scope ul { margin: 0; padding: 0; list-style: none; }
+  .scope li { font-size: 8.4pt; line-height: 1.55; color: #141200; }
+  .scope .out li { color: #5C6B7A; }
+  .brd-lower { display: flex; gap: 8mm; margin-top: 5mm; }
+  .brd-table { flex: 1; }
+  .brd-side { width: 56mm; }
+  .priority { margin-top: 4mm; }
+  .priority .row { display: flex; align-items: baseline; gap: 2mm; }
+  .priority .num { font-size: 22pt; font-weight: bold; color: #274C77; line-height: 1; }
+  .priority .num.alt { color: #6096BA; font-size: 16pt; }
+  .priority .txt { font-size: 8pt; color: #141200; }
+  .bar { display: flex; height: 6mm; margin-top: 3mm; }
+  .bar .must { width: 73.3%; background: #274C77; }
+  .bar .should { width: 26.7%; background: #A3CEF1; }
+  .nfr { font-size: 7.8pt; color: #5C6B7A; line-height: 1.5; margin-top: 3mm; }
+  .objectives { margin-top: 6mm; }
+  .objectives table { font-size: 8pt; }
+  .objectives td { padding: 1.9mm 2.2mm; }
+  .keyrules { margin-top: 6mm; border-top: 0.4pt solid #D1D9E0; padding-top: 3mm; }
+  .keyrules .k { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 2mm; }
+  .keyrules p { margin: 0 0 1.8mm; font-size: 7.7pt; color: #5C6B7A; line-height: 1.4; }
+
+  /* page 4 SDD */
+  .sdd-grid { display: flex; gap: 8mm; align-items: flex-start; }
+  .arch { width: 103mm; }
+  .arch img { width: 100%; display: block; border: 0.4pt solid #D1D9E0; }
+  .arch .cap { font-size: 6.8pt; color: #5C6B7A; margin-top: 2mm; }
+  .facts { flex: 1; }
+  .fact { margin-bottom: 4.6mm; }
+  .fact .k { font-size: 9.6pt; font-weight: bold; color: #274C77; }
+  .fact .v { font-size: 8.4pt; color: #5C6B7A; line-height: 1.45; margin-top: 1mm; }
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    border-top: 0.4pt solid #D1D9E0;
+    border-bottom: 0.4pt solid #D1D9E0;
+    padding: 3mm 0;
+    margin: 5mm 0;
+  }
+  .flow .step { flex: 1; }
+  .flow .step .s { font-size: 8pt; font-weight: bold; color: #274C77; }
+  .flow .step .d { font-size: 6.8pt; color: #5C6B7A; margin-top: 1mm; }
+  .flow .arrow { color: #6096BA; font-size: 10pt; width: 5mm; text-align: center; }
+  .decision { background: #F4F7F9; padding: 4mm 5mm; font-size: 8.4pt; line-height: 1.5; color: #5C6B7A; }
+  .decision .k { font-size: 8pt; font-weight: bold; color: #274C77; margin-bottom: 1.5mm; }
+  .sdd-page h1 { font-size: 24pt; }
+  .data-table { margin-top: 5mm; }
+  .data-table table { font-size: 8pt; }
+  .data-table td { padding: 1.8mm 2mm; }
+
+  /* page 5 UAT */
+  .metrics { display: flex; margin: 3mm 0 7mm; }
+  .metric { flex: 1; padding-left: 4mm; border-left: 0.4pt solid #D1D9E0; }
+  .metric:first-child { padding-left: 0; border-left: none; }
+  .metric .n { font-size: 28pt; font-weight: bold; color: #274C77; line-height: 1; }
+  .metric .l { font-size: 7.4pt; color: #5C6B7A; margin-top: 1.5mm; }
+  .uat-grid { display: flex; gap: 8mm; }
+  .uat-left { flex: 1; }
+  .uat-right { width: 72mm; }
+  .uat-right img { width: 100%; display: block; border: 0.4pt solid #D1D9E0; }
+  .uat-right .cap { font-size: 6.8pt; color: #5C6B7A; margin-top: 2mm; line-height: 1.4; }
+  .h2 { font-size: 10pt; font-weight: bold; color: #274C77; margin: 5mm 0 2mm; }
+  .coverage { display: flex; gap: 6mm; margin-top: 2mm; }
+  .coverage > div { flex: 1; }
+  .coverage p { margin: 0 0 1.5mm; font-size: 7.6pt; color: #5C6B7A; }
+  .sign { font-size: 7.6pt; color: #5C6B7A; margin-top: 5mm; line-height: 1.5; }
+  .results { margin-top: 5mm; }
+  .results table { font-size: 8pt; }
+  .results td { padding: 1.7mm 2mm; }
+  .criteria { display: flex; gap: 8mm; margin-top: 5mm; border-top: 0.4pt solid #D1D9E0; padding-top: 3mm; }
+  .criteria > div { flex: 1; }
+  .criteria .k { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 1.5mm; }
+  .criteria p { margin: 0; font-size: 7.8pt; color: #5C6B7A; line-height: 1.5; }
+
+  /* page 6 support */
+  .sup-grid { display: flex; gap: 8mm; align-items: flex-start; }
+  .sup-left { flex: 1.25; }
+  .sup-right { flex: 0.75; }
+  .targets { margin-top: 5mm; }
+  .targets table { font-size: 7.6pt; }
+  .targets td { padding: 1.5mm 2mm; }
+  .ops p { margin: 0 0 2.5mm; font-size: 8pt; color: #5C6B7A; line-height: 1.5; }
+  .ops .k { font-weight: bold; color: #274C77; }
+  .limits { margin-top: 5mm; }
+  .limits p { margin: 0 0 2.2mm; font-size: 8pt; color: #5C6B7A; }
+  .close-grid {
+    display: flex;
+    gap: 8mm;
+    margin-top: 5mm;
+    border-top: 0.4pt solid #D1D9E0;
+    padding-top: 4mm;
+  }
+  .close-grid > div { flex: 1; }
+  .close-grid .k { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 2mm; }
+  .close-grid p { margin: 0 0 1.6mm; font-size: 8pt; color: #5C6B7A; line-height: 1.45; }
+  .close-grid .strong { color: #141200; }
+  .incident { margin-top: 4mm; }
+  .incident .k { font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6096BA; font-weight: bold; margin-bottom: 2mm; }
+  .incident .steps { display: flex; gap: 2.5mm; }
+  .incident .step { flex: 1; border-top: 1.2pt solid #274C77; padding-top: 1.8mm; }
+  .incident .step .n { font-size: 7.5pt; font-weight: bold; color: #274C77; }
+  .incident .step .t { font-size: 7.1pt; color: #5C6B7A; line-height: 1.35; margin-top: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-mark">A</div>
+      <div class="cover-kicker">PROJECT 67  ·  SUMMARY</div>
+    </div>
+
+    <h1>What the four documents establish</h1>
+    <div class="sub">A summary of the BRD, SDD, UAT and Support Document for the ApexCloud Customer Complaint Management System.</div>
+    <div class="docline">BRD  ·  SDD  ·  UAT  ·  Support Document  ·  Version 1.1</div>
+    <div class="abstract">This brief condenses the four project documents into one readable record: what the business needs, how the system is built, how it was tested, and how it is supported. The full detail remains in the source files.</div>
+
+    <div class="team">
+      <div><div class="name">Bulaong, Ruzniel</div><div class="role">Project Manager</div></div>
+      <div><div class="name">Manalo, Rainzel Dane</div><div class="role">Business Analysis</div></div>
+      <div><div class="name">Chan, Camille Meirou</div><div class="role">Developer</div></div>
+      <div><div class="name">Sanchez, Daphne</div><div class="role">Tester</div></div>
+      <div><div class="name">Banquiray, Gian Freddie</div><div class="role">Support</div></div>
+    </div>
+
+    <div class="bottom">
+      <div><strong>Prepared for Bundang, Angelo</strong><br>December 2026</div>
+      <div>ApexCloud Solutions Inc.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="left">ApexCloud CCMS  ·  Document Summary</div>
+    <div class="right">Project 67  ·  v1.1</div>
+  </div>
+
+  <h1>How the four documents fit</h1>
+  <p class="intro">Each document answers a different question. The requirement and test IDs are shared, so the documents can be read together.</p>
+
+  <div class="chain">
+    <div class="step">
+      <div class="doc">BRD</div>
+      <div class="verb">SPECIFIES</div>
+      <div class="q">What the business needs and why</div>
+      <div class="meta">15 pages  ·  Complete</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="doc">SDD</div>
+      <div class="verb">DESIGNS</div>
+      <div class="q">How the system is built</div>
+      <div class="meta">19 pages  ·  Complete</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="doc">UAT</div>
+      <div class="verb">PROVES</div>
+      <div class="q">Whether it works for users</div>
+      <div class="meta">12 pages  ·  Completed</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="doc">Support</div>
+      <div class="verb">Operates</div>
+      <div class="q">How it is run and supported</div>
+      <div class="meta">19 pages  ·  Completed</div>
+    </div>
+  </div>
+
+  <div class="connect">
+    <div>
+      <div class="k">Requirements</div>
+      <div class="v">BR-001 to BR-016 appear in the BRD, the SDD and the UAT. The IDs are stable; each document paraphrases the requirement.</div>
+    </div>
+    <div>
+      <div class="k">Tests</div>
+      <div class="v">UAT-001 to UAT-030 maps back to those requirements. Each case records the expected result, actual result and status.</div>
+    </div>
+    <div>
+      <div class="k">Version</div>
+      <div class="v">All four documents are at version 1.1. The BRD and SDD are Complete; the UAT and Support Document are Completed.</div>
+    </div>
+  </div>
+
+  <div class="trace">
+    <div class="line">BR-012  →  SDD 4.4.4  →  UAT-024  →  Support §4</div>
+    <div class="note">Every status change writes an actor, timestamp and new status. The same requirement appears in all four documents.</div>
+  </div>
+
+  <div class="h2">Document index</div>
+  <table>
+    <thead>
+      <tr><th>Document</th><th>Owner</th><th>Pages</th><th>Status</th><th>Primary sections</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bold navy">BRD</td><td>Manalo, Rainzel Dane</td><td>15</td><td>Complete</td><td>§2 problem, §4 scope, §6 requirements</td></tr>
+      <tr><td class="bold navy">SDD</td><td>Chan, Camille Meirou</td><td>19</td><td>Complete</td><td>§3 architecture, §4 design, §8 traceability</td></tr>
+      <tr><td class="bold navy">UAT</td><td>Sanchez, Daphne</td><td>12</td><td>Completed</td><td>§4 cases, §5 defects, §6 results</td></tr>
+      <tr><td class="bold navy">Support</td><td>Banquiray, Gian Freddie</td><td>19</td><td>Completed</td><td>§2 model, §5 runbook, §8 user manual</td></tr>
+    </tbody>
+  </table>
+
+  <div class="reading">
+    <div class="k">Reading path</div>
+    <p><strong>Five minutes:</strong> BRD §2 and §4, SDD §3, UAT §6, Support §2.</p>
+    <p><strong>Fifteen minutes:</strong> add BRD §6, SDD §4, UAT §4, Support §5.</p>
+  </div>
+
+  <div class="foot">
+    <div>Source: BRD v1.1, SDD v1.1, UAT v1.1, Support v1.1.</div>
+    <div>Page 2 of 6</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="left">ApexCloud CCMS  ·  Document Summary</div>
+    <div class="right">Project 67  ·  v1.1</div>
+  </div>
+
+  <h1>BRD: 16 requirements: 12 Must, 3 Should, 1 Could</h1>
+
+  <div class="problem">
+    <div class="k">The problem</div>
+    Complaints arrive by email, chat and spreadsheet. There is no shared reference, no status and no history.
+  </div>
+
+  <div class="scope">
+    <div>
+      <div class="k">In version 1</div>
+      <ul>
+        <li>Portal and roles</li>
+        <li>Submit and track</li>
+        <li>Staff queue and filters</li>
+        <li>Status and timeline</li>
+        <li>Empty and no-results states</li>
+        <li>Desktop and phone layouts</li>
+      </ul>
+    </div>
+    <div class="out">
+      <div class="k">Not in version 1</div>
+      <ul>
+        <li>Email, social, phone and chat intake</li>
+        <li>NLP or machine-learning triage</li>
+        <li>Agent assignment and workload</li>
+        <li>SLA timers and escalation</li>
+        <li>Surveys, analytics and root cause</li>
+        <li>Compensation approvals and templates</li>
+        <li>Real file upload and storage</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="brd-lower">
+    <div class="brd-table">
+      <table>
+        <thead>
+          <tr><th>BR range</th><th>Capability</th><th>What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold navy">BR-001 to 002</td><td class="bold">Access and identity</td><td>Login, sign-up, staff code, route guards, session</td></tr>
+          <tr><td class="bold navy">BR-003 to 005</td><td class="bold">Submission</td><td>One form, validation, unique reference</td></tr>
+          <tr><td class="bold navy">BR-006 to 008</td><td class="bold">Tracking</td><td>Own list, lookup, read-only detail, timeline</td></tr>
+          <tr><td class="bold navy">BR-009 to 010</td><td class="bold">Staff queue</td><td>Stats, search, status and category filters</td></tr>
+          <tr><td class="bold navy">BR-011 to 013</td><td class="bold">Status and history</td><td>Status control, timeline event, closed archive</td></tr>
+          <tr><td class="bold navy">BR-014 to 016</td><td class="bold">States and fit</td><td>Empty, no-results, responsive, demo reset</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brd-side">
+      <div class="priority">
+        <div class="row"><div class="num">12</div><div class="txt">Must-have</div></div>
+        <div class="row"><div class="num alt">4</div><div class="txt">Should or Could</div></div>
+        <div class="bar"><div class="must"></div><div class="should"></div></div>
+      </div>
+      <div class="nfr">10 NFRs cover security, performance, compliance, availability, accessibility, compatibility, persistence, maintainability, usability and privacy.</div>
+      <div class="keyrules">
+        <div class="k">Key business rules</div>
+        <p>·  Customers read only their own tickets.</p>
+        <p>·  Ticket references are unique.</p>
+        <p>·  Staff registration requires APEX2026.</p>
+        <p>·  Description is at least 20 characters; consent is required.</p>
+        <p>·  Closed tickets leave the active queue.</p>
+        <p>·  Sessions expire after 8 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <div class="h2">Objectives and how version 1 meets them</div>
+    <table>
+      <thead><tr><th>Objective</th><th>How version 1 meets it</th></tr></thead>
+      <tbody>
+        <tr><td class="bold">One intake</td><td>Single form with validation, consent and triage fields.</td></tr>
+        <tr><td class="bold">One reference</td><td>Unique {category}-YYYY-NNNN shown in the success alert.</td></tr>
+        <tr><td class="bold">Visible status</td><td>Four statuses and a timeline event for each change.</td></tr>
+        <tr><td class="bold">Controlled access</td><td>Guest, customer and staff routes with guards and ownership checks.</td></tr>
+        <tr><td class="bold">Repeatable demo</td><td>Seeded users, tickets and reset to stats 2 / 2 / 0 / 2.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <div>Source: BRD §4, §6 and §7.</div>
+    <div>Page 3 of 6</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page sdd-page">
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="left">ApexCloud CCMS  ·  Document Summary</div>
+    <div class="right">Project 67  ·  v1.1</div>
+  </div>
+
+  <h1>SDD: a static SPA with a browser database</h1>
+  <p class="intro">A static single-page application with a simulated API and a browser database. There is no application server and no external database.</p>
+
+  <div class="sdd-grid">
+    <div class="arch">
+      <img src="{{ARCH}}" alt="ApexCloud CCMS system architecture">
+      <div class="cap">Figure 1. Five browser layers, Vercel static hosting and GitHub deployment. Source: SDD §3.</div>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">Five layers</div><div class="v">Views, router and guards, API client, mock API and services, DB engine.</div></div>
+      <div class="fact"><div class="k">Data</div><div class="v">Users, tickets and events in localStorage, key apexcloud.ccms.db.v1.</div></div>
+      <div class="fact"><div class="k">Access</div><div class="v">Guest, customer, staff. Route guards and ownership checks on every call.</div></div>
+      <div class="fact"><div class="k">Status</div><div class="v">Open to In Progress to Resolved to Closed. Every change writes an event.</div></div>
+      <div class="fact"><div class="k">Deploy</div><div class="v">Vercel static hosting from GitHub main. Deep links rewrite to index.html.</div></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="s">Open</div><div class="d">New, not yet picked up</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="s">In Progress</div><div class="d">A staff member is working it</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="s">Resolved</div><div class="d">A fix is confirmed</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="s">Closed</div><div class="d">Archived from the active queue</div></div>
+  </div>
+
+  <div class="decision">
+    <div class="k">Why static</div>
+    A server-side demo database would reset on each deploy and need paid hosting. localStorage keeps the data in the browser, so the site runs on Vercel's free tier.
+  </div>
+
+  <div class="data-table">
+    <div class="h2">Data model</div>
+    <table>
+      <thead><tr><th>Entity</th><th>What it stores</th></tr></thead>
+      <tbody>
+        <tr><td class="bold navy">User</td><td>Name, email, role, company, password hash, demo flag</td></tr>
+        <tr><td class="bold navy">Ticket</td><td>Reference, category, subject, description, priority, status, customer, received, updated</td></tr>
+        <tr><td class="bold navy">Ticket event</td><td>Ticket, timestamp, actor, type, message</td></tr>
+        <tr><td class="bold navy">Session</td><td>Token, user, role, expiry</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <div>Source: SDD §3, §4 and §8.</div>
+    <div>Page 4 of 6</div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="left">ApexCloud CCMS  ·  Document Summary</div>
+    <div class="right">Project 67  ·  v1.1</div>
+  </div>
+
+  <h1>UAT: 30 cases, 30 passes</h1>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">30</div><div class="l">test cases</div></div>
+    <div class="metric"><div class="n">30</div><div class="l">passed</div></div>
+    <div class="metric"><div class="n">22</div><div class="l">Must-have cases</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">open defects</div></div>
+  </div>
+
+  <div class="uat-grid">
+    <div class="uat-left">
+      <div class="h2">Fixed before UAT</div>
+      <table>
+        <thead><tr><th>Severity</th><th>Pre-UAT defect</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="bold" style="color:#991B1B">Critical</td><td>Deep links loaded assets from the wrong path on Vercel. Root-absolute paths fixed it.</td><td class="bold" style="color:#166534">Closed</td></tr>
+          <tr><td class="bold" style="color:#991B1B">High</td><td>A rejected async login left the button disabled. The API now returns a structured error.</td><td class="bold" style="color:#166534">Closed</td></tr>
+        </tbody>
+      </table>
+
+      <div class="h2">Coverage</div>
+      <div class="coverage">
+        <div>
+          <p>·  Functional</p>
+          <p>·  Business rules</p>
+          <p>·  Negative and boundary</p>
+          <p>·  Role and access</p>
+        </div>
+        <div>
+          <p>·  End-to-end</p>
+          <p>·  Reports and outputs</p>
+          <p>·  Usability</p>
+        </div>
+      </div>
+
+      <div class="sign">Sign-off is recorded in UAT §7. No defects were raised during UAT. Critical, High, Medium and Low open defects: 0.</div>
+    </div>
+
+    <div class="uat-right">
+      <img src="{{SHOT}}" alt="Staff ticket detail with status control and timeline">
+      <div class="cap">Staff detail before the change: status Open, timeline through the assignment event.</div>
+    </div>
+  </div>
+
+  <div class="results">
+    <div class="h2">Results by requirement group</div>
+    <table>
+      <thead><tr><th>Group</th><th>Cases</th><th>Passed</th><th>Coverage</th></tr></thead>
+      <tbody>
+        <tr><td class="bold">Access and identity</td><td>UAT-001 to 010</td><td>10</td><td>Covered</td></tr>
+        <tr><td class="bold">Submission</td><td>UAT-011 to 015</td><td>5</td><td>Covered</td></tr>
+        <tr><td class="bold">Tracking</td><td>UAT-016 to 020</td><td>5</td><td>Covered</td></tr>
+        <tr><td class="bold">Staff queue</td><td>UAT-021 to 022</td><td>2</td><td>Covered</td></tr>
+        <tr><td class="bold">Status and history</td><td>UAT-023 to 025</td><td>3</td><td>Covered</td></tr>
+        <tr><td class="bold">States and fit</td><td>UAT-026 to 030</td><td>5</td><td>Covered</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="criteria">
+    <div>
+      <div class="k">Entry criteria</div>
+      <p>Cases reviewed and approved, seeded test data in place, production build deployed, tester briefing complete.</p>
+    </div>
+    <div>
+      <div class="k">Exit criteria</div>
+      <p>All Must-have cases pass, no open Critical or High defects, results recorded and sign-off completed.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Source: UAT v1.1, §4, §5 and §6.</div>
+    <div>Page 5 of 6</div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="left">ApexCloud CCMS  ·  Document Summary</div>
+    <div class="right">Project 67  ·  v1.1</div>
+  </div>
+
+  <h1>Support: three tiers, four limits</h1>
+
+  <div class="sup-grid">
+    <div class="sup-left">
+      <table>
+        <thead><tr><th>Tier</th><th>Who</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td class="bold navy">Tier 1</td><td>Support (Banquiray)</td><td>First contact, severity, known fixes, evidence, reset</td></tr>
+          <tr><td class="bold navy">Tier 2</td><td>BA (Manalo) and Tester (Sanchez)</td><td>Expected behaviour, reproduce, workaround, regression</td></tr>
+          <tr><td class="bold navy">Tier 3</td><td>Developer (Chan)</td><td>Code fix, deploy, rollback, root cause</td></tr>
+          <tr><td class="bold navy">Incident commander</td><td>PM (Bulaong)</td><td>Priority, go/no-go, communication, access</td></tr>
+        </tbody>
+      </table>
+
+      <div class="targets">
+        <div class="h2">Targets</div>
+        <table>
+          <thead><tr><th>Priority</th><th>Response</th><th>Resolution</th></tr></thead>
+          <tbody>
+            <tr><td class="bold navy">P1 Critical</td><td>30 minutes</td><td>4 hours</td></tr>
+            <tr><td class="bold navy">P2 High</td><td>2 hours</td><td>1 business day</td></tr>
+            <tr><td class="bold navy">P3 Medium</td><td>1 business day</td><td>3 business days</td></tr>
+            <tr><td class="bold navy">P4 Low</td><td>2 business days</td><td>Next release</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sup-right">
+      <div class="h2">Operations</div>
+      <div class="ops">
+        <p><span class="k">Daily:</span> production URL, latest deploy, both demo logins, one submit and one status change.</p>
+        <p><span class="k">Rollback:</span> Vercel Instant Rollback to the previous production deployment.</p>
+        <p><span class="k">Backup:</span> manual localStorage export; no automatic backup.</p>
+        <p><span class="k">Logs:</span> one hour on Hobby. No native uptime alerts.</p>
+      </div>
+
+      <div class="limits">
+        <div class="h2">Known limits</div>
+        <p>·  No 24/7 cover: support hours only.</p>
+        <p>·  Hobby runtime logs keep one hour.</p>
+        <p>·  No native uptime alerts; manual checks.</p>
+        <p>·  No encryption at rest in the demo.</p>
+      </div>
+
+      <p class="small muted" style="margin-top:4mm">Support hours: Mon to Fri, 09:00 to 17:00. No out-of-hours cover. Targets apply during support hours.</p>
+    </div>
+  </div>
+
+  <div class="incident">
+    <div class="k">Incident path</div>
+    <div class="steps">
+      <div class="step"><div class="n">1  Log</div><div class="t">Reporter, time, role, URL, steps, expected and actual result, evidence.</div></div>
+      <div class="step"><div class="n">2  Prioritize</div><div class="t">Assign P1 to P4 from the priority table.</div></div>
+      <div class="step"><div class="n">3  Check</div><div class="t">Known issues and troubleshooting guide first.</div></div>
+      <div class="step"><div class="n">4  Reproduce</div><div class="t">Private window on production, same role.</div></div>
+      <div class="step"><div class="n">5  Fix or escalate</div><div class="t">Fix, or move to the next tier with the evidence.</div></div>
+      <div class="step"><div class="n">6  Confirm</div><div class="t">Reporter confirms, then close and record the cause.</div></div>
+    </div>
+  </div>
+
+  <div class="close-grid">
+    <div>
+      <div class="k">Complete in version 1.1</div>
+      <p><span class="strong">Four documents</span> at v1.1, marked Complete or Completed.</p>
+      <p><span class="strong">16 BRs with acceptance criteria, and 10 NFRs with targets</span>.</p>
+      <p><span class="strong">30 UAT cases</span>, 30 passed, 0 open defects.</p>
+      <p><span class="strong">Deployed</span> at project-67-apexcloud-ccms.vercel.app.</p>
+    </div>
+    <div>
+      <div class="k">Deferred to a later phase</div>
+      <p>Omnichannel intake, NLP triage, agent assignment, SLA and escalation, surveys and analytics, compensation approvals, real file storage.</p>
+      <p>These items are listed as out of scope in BRD §4.2 and deferred in SDD §9.3. None is claimed in version 1.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Source: Support Document §1–§7; BRD §4.2; SDD §9.3.</div>
+    <div>Page 6 of 6</div>
+  </div>
+</div>
+
+</body>
+</html>

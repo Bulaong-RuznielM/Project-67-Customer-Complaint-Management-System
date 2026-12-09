@@ -13,7 +13,6 @@ async function build() {
   try { toc = JSON.parse(fs.readFileSync(path.join(__dirname, "uat-toc.json"), "utf8")); } catch (e) {}
 
   const date = K.today();
-  const shortDate = new Date().toISOString().slice(0, 10);
   const children = [];
 
   children.push(...K.cover({
@@ -163,7 +162,7 @@ async function build() {
     ], [7680, 2400]),
     K.h2("6.2 Results by requirement"),
     K.table(["BRD ref", "Requirement", "Test cases", "Passed", "Failed", "Coverage"], C.resultsByRequirement, [1000, 3400, 2600, 1000, 1000, 1080]),
-    K.p("UAT-011 covers BR-003 and BR-005; the unique case count is 30.", { after: 120 }),
+    K.p("UAT-011 covers BR-003 and BR-005; the unique case count is 30. Non-functional requirements are traced in the SDD section 8 matrix; the cases above exercise them but are not labelled by NFR ID.", { after: 120 }),
     K.h2("6.3 Summary and recommendation"),
     K.p("All 30 cases passed. The system meets the Must-have requirements in the BRD, the role and access rules hold, and the empty and no-results states behave as specified. UAT recommends the system for the presentation."),
     K.h2("6.4 Lessons learned and risks for go-live"),
@@ -176,7 +175,7 @@ async function build() {
     K.h1("7. Sign-off"),
     K.p("By signing, the approver confirms that the system meets the agreed business requirements, subject to the accepted open items below."),
     K.p("Accepted open items: none. Typed signatures are recorded in the table below."),
-    K.table(["Name", "Role", "Decision", "Signature", "Date"], C.signoff.map((row) => [row[0], row[1], row[2], row[0], shortDate]), [2800, 2400, 1800, 1480, 1600])
+    K.table(["Name", "Role", "Decision", "Signature", "Date"], C.signoff.map((row) => [row[0], row[1], row[2], row[0], date]), [2800, 2400, 1800, 1480, 1600])
   );
 
   const doc = K.documentOptions({

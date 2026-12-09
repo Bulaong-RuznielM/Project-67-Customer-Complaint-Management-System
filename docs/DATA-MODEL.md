@@ -22,7 +22,7 @@ Defined in `js/db/schema.js`. Fixtures live in `js/db/seed.js`.
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | primary key |
-| `ticketNumber` | string | unique, `CAT-YYYY-NNNN` |
+| `ticketNumber` | string | unique, `{category}-YYYY-NNNN` |
 | `category` | `ACC` \| `FIL` \| `STR` \| `BAK` \| `BIL` | |
 | `subject` | string | |
 | `description` | string | minimum 20 characters |
@@ -113,4 +113,4 @@ Maria's list shows three rows, including the closed ticket.
 
 The footer action clears the snapshot and re-runs the seed. The inspector's table counts
 after reset are: `users 4`, `tickets 5`, `ticket_events 13`, `attachments 0`,
-`sessions 1` after login, `counters 1`.
+`sessions 0` (the session token lives in `apexcloud.ccms.session.v1`), `counters 1`.

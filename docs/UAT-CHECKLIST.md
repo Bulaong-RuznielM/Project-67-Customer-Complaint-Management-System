@@ -61,7 +61,7 @@ Use the footer **Reset demo data** before starting so the counts match.
 
 - [ ] **Successful submit**
   Fill a valid complaint and submit.
-  *Expected:* green alert with a new `CAT-YYYY-NNNN` reference. Name, email and company
+  *Expected:* green alert with a new `{category}-YYYY-NNNN` reference. Name, email and company
   stay prefilled; the other fields clear.
 
 - [ ] **Errors clear on input**
@@ -100,11 +100,11 @@ Use the footer **Reset demo data** before starting so the counts match.
   *Expected:* Open 2, In Progress 2, Resolved 0, Critical Priority 2.
 
 - [ ] **Combined filters**
-  Search `billing`, then set status `Open`, then category `BIL`.
+  Search `invoice`, then set status `In Progress`, then category `BIL`.
   *Expected:* rows narrow with each filter; stats do not change.
 
 - [ ] **No results**
-  Search `billing` and set status `Resolved`.
+  Search `invoice` and set status `Resolved`.
   *Expected:* `No complaints match these filters.` with a **Clear Filters** button. Clearing
   restores the full queue.
 

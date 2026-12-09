@@ -119,7 +119,7 @@
       const ticket = visibleOrThrow(findTicket(db, reference), user);
       const events = db.table('ticket_events')
         .where(function (event) { return event.ticketId === ticket.id; })
-        .sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+        .sort(function (a, b) { return a.at < b.at ? -1 : (a.at > b.at ? 1 : 0); });
       const attachments = db.table('attachments').where(function (attachment) {
         return attachment.ticketId === ticket.id;
       });

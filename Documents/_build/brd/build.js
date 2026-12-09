@@ -314,7 +314,7 @@ async function build() {
   /* ----- 1. document control ----- */
   children.push(
     h1("1. Document Control and Purpose"),
-    p("This document states what the business needs from the ApexCloud Customer Complaint Management System (CCMS), version 1. It defines the problem, scope, requirements, business rules, data and acceptance criteria. It does not prescribe implementation; the SDD covers design and the UAT document covers testing."),
+    p("This document states what the business needs from the ApexCloud Customer Complaint Management System (CCMS), version 1.1. It defines the problem, scope, requirements, business rules, data and acceptance criteria. It does not prescribe implementation; the SDD covers design and the UAT document covers testing."),
     p("The intended audience is the business sponsor, project manager, business analyst, developer, tester and support member. Every requirement carries an ID that the SDD and UAT documents reference, so a change in scope can be traced through design, build and test."),
     h2("1.1 Document control"),
     kvTable(C.documentControl),
@@ -324,7 +324,7 @@ async function build() {
     bullet("RULE-xx is a business rule that applies across screens."),
     bullet("US-xxx is a user story linked to one or more requirements."),
     bullet("Priority uses MoSCoW: Must, Should, Could, or Won't for this release."),
-    bullet("Section 6.9 maps each requirement to its screens and UAT scenario."),
+    bullet("Section 6.9 maps each business requirement (BR-001 to BR-016) to its screens and UAT scenario; NFR coverage is carried in the SDD."),
     p("Requirement IDs are stable. If a requirement is removed, its ID is retired rather than reused.", { before: 60 })
   );
 
@@ -394,10 +394,10 @@ async function build() {
   /* ----- 4. scope ----- */
   children.push(
     h1("4. Scope"),
-    p("Version 1 is the web portal that was built and demonstrated. Anything not listed in 4.1 is out of scope, even where it appears in ApexCloud's longer-term plans. The excluded items are listed in 4.2 so they are not assumed to be committed."),
+    p("Version 1.1 is the web portal that was built and demonstrated. Anything not listed in 4.1 is out of scope, even where it appears in ApexCloud's longer-term plans. The excluded items are listed in 4.2 so they are not assumed to be committed."),
     h2("4.1 In scope"),
     table(["Area", "Deliverable included"], C.inScope, [2200, 7880]),
-    h2("4.2 Out of scope for version 1"),
+    h2("4.2 Out of scope for version 1.1"),
     table(["Excluded item", "Reason or future phase"], C.outOfScope, [3600, 6480]),
     h2("4.3 Systems, data and interfaces in scope"),
     table(["System or data source", "In scope?", "Interaction with this project"], C.systems, [3000, 1200, 5880])
@@ -523,7 +523,7 @@ async function build() {
     table(["Risk", "Likelihood", "Impact", "Mitigation", "Owner"], C.risks.map((row) => [...row, "Project manager"]), [3400, 1100, 900, 3200, 1480]),
     h2("8.3 Timeline"),
     p("The table records the milestone status. The presentation date is set by the school.", { after: 100 }),
-    table(["Milestone", "Target date", "Owner"], C.milestones, [3400, 2200, 4480]),
+    table(["Milestone", "Status", "Owner"], C.milestones, [3400, 2200, 4480]),
     h2("8.4 Approval"),
     p("Sign-off confirms that the requirements in section 6 are complete and agreed for version 1.1.", { after: 100 }),
     new Table({

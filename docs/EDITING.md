@@ -53,7 +53,7 @@ the top bar, primary buttons and links at once.
 
 1. Edit the label in `js/config.js` → `data.categories`.
 2. Keep the code in `data.categoryOrder`, or add a new one and add a matching case to
-   `CATEGORY` plus the seed data.
+   `CONFIG.data.categories` plus the seed data.
 
 `BAK` is already present but has no seeded ticket. That is intentional: it proves the
 dropdown is complete without padding the demo queue.
@@ -71,7 +71,7 @@ dropdown is complete without padding the demo queue.
 
 1. Create `js/views/reports.js` following the shape of `dashboard.js`:
    `CCMS.Views.reports = function (context) { ... }`.
-2. Add `<script src="js/views/reports.js"></script>` to `index.html` before `js/app.js`.
+2. Add `<script src="/js/views/reports.js"></script>` to `index.html` before `js/app.js`.
 3. Add the path to `js/config.js` → `routes`.
 4. Register it in `js/app.js`:
    `.add('/staff/reports', route(function (context) { CCMS.Views.reports(context); }, ['staff']))`

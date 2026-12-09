@@ -22,7 +22,7 @@ module.exports = {
   testData: [
     ["Valid customer account", "Seeded demo account", "maria.santos@northfieldlaw.com", "Login and ownership checks"],
     ["Valid staff account", "Seeded demo account", "agent@apexcloud.com", "Dashboard and status checks"],
-    ["Seeded tickets", "js/db/seed.js", "5 tickets, 13 events", "List, filters, detail, archive"],
+    ["Seeded tickets", "List, filters, detail, archive", "js/db/seed.js", "5 tickets, 13 events"],
     ["Invalid inputs", "Prepared by tester", "Bad email, short description, no consent", "Negative and boundary cases"],
     ["New customer", "Created during UAT", "Generated example.com address", "Customer sign-up case"],
     ["New staff", "Created during UAT", "Generated example.com address", "Staff sign-up case"]
@@ -38,7 +38,7 @@ module.exports = {
   ],
 
   testCases: [
-    ["UAT-001", "BR-001", "Functional", "Sign in with the customer demo account. Steps: open /login, click Autofill Customer, click Log In.", "Customer lands on /portal/submit. Name and role appear in the top bar.", "Landed on /portal/submit as Maria Santos, role Customer.", "Pass", "Sanchez, D."],
+    ["UAT-001", "BR-001", "Functional", "Sign in with the customer demo account. Steps: open /login, click Autofill Customer, click Log In. Then press Log Out and try the browser Back button.", "Customer lands on /portal/submit with name and role in the top bar. Log Out clears the session, returns to /login, and Back does not restore the app.", "Landed on /portal/submit as Maria Santos, role Customer. Log Out returned to /login and Back did not restore the app.", "Pass", "Sanchez, D."],
     ["UAT-002", "BR-001", "Functional", "Sign in with the staff demo account. Steps: open /login, click Autofill Staff, click Log In.", "Staff lands on /staff/dashboard. Role reads Support Agent.", "Landed on /staff/dashboard as J. Dela Cruz, role Support Agent.", "Pass", "Sanchez, D."],
     ["UAT-003", "BR-001", "Negative", "Sign in with an unknown email and any password.", "Error state appears. No session is created.", "Banner: Invalid email or password. Try again or use a demo account.", "Pass", "Sanchez, D."],
     ["UAT-004", "BR-001", "Functional", "Create a customer account with a unique email, company and 8-character password.", "Account is created and the user lands on /portal/submit.", "Account created for UAT Customer; landed on /portal/submit.", "Pass", "Manalo, R."],
@@ -49,7 +49,7 @@ module.exports = {
     ["UAT-009", "BR-002", "Role and access", "While signed in as customer, open /staff/dashboard.", "Redirect to /portal/submit.", "Redirected to /portal/submit.", "Pass", "Banquiray, G."],
     ["UAT-010", "BR-002", "Role and access", "While signed in as staff, open /portal/complaints.", "Redirect to /staff/dashboard.", "Redirected to /staff/dashboard.", "Pass", "Banquiray, G."],
     ["UAT-011", "BR-003, BR-005", "End-to-end", "Submit a valid complaint with category BAK, subject, 20+ character description and consent.", "Ticket is created, a category-prefixed reference is shown, and the form resets with profile fields kept.", "Reference generated; success alert shown; profile fields kept.", "Pass", "Sanchez, D."],
-    ["UAT-012", "BR-004", "Negative", "Submit the form with all required fields empty.", "Six inline errors appear and focus moves to the first invalid field.", "Errors shown for name, email, category, subject, description and consent.", "Pass", "Sanchez, D."],
+    ["UAT-012", "BR-004", "Negative", "Submit the form with all required fields empty, then type in the Subject field.", "Six inline errors appear and focus moves to the first invalid field. Typing clears that field's error.", "Errors shown for name, email, category, subject, description and consent. Typing in Subject cleared its error.", "Pass", "Sanchez, D."],
     ["UAT-013", "BR-004", "Negative", "Enter maria.santos@ and submit.", "Email error appears; no ticket is created.", "Enter a valid email address.", "Pass", "Sanchez, D."],
     ["UAT-014", "BR-004", "Boundary", "Enter a 19-character description and submit.", "Description error appears; no ticket is created.", "Describe the issue in at least 20 characters.", "Pass", "Sanchez, D."],
     ["UAT-015", "BR-004", "Negative", "Fill valid fields but leave consent unchecked.", "Consent error appears; no ticket is created.", "You must confirm before submitting.", "Pass", "Sanchez, D."],
@@ -62,7 +62,7 @@ module.exports = {
     ["UAT-022", "BR-014", "Functional", "Search billing and set status Resolved.", "No-results state appears. Clear Filters restores the queue.", "Empty state shown; Clear Filters restored four rows.", "Pass", "Sanchez, D."],
     ["UAT-023", "BR-011", "Functional", "Open a staff ticket.", "Meta, description, timeline and a four-option status control are present.", "All elements present; options are Open, In Progress, Resolved, Closed.", "Pass", "Sanchez, D."],
     ["UAT-024", "BR-012", "Functional", "Change ACC-2026-0143 from Open to In Progress.", "Timeline gains a status event with the current time; last updated changes.", "Event added: Status changed to In Progress. Last updated changed.", "Pass", "Sanchez, D."],
-    ["UAT-025", "BR-013", "Functional", "Change STR-2026-0104 to Closed, then close the modal.", "Ticket leaves the staff queue and the stats adjust. The customer still sees it.", "Row removed; Open dropped to 0; In Progress rose to 3; customer list still shows the ticket.", "Pass", "Sanchez, D."],
+    ["UAT-025", "BR-013", "Functional", "With UAT-024 already applied and no reset, change STR-2026-0104 to Closed, then close the modal.", "Ticket leaves the staff queue and the stats adjust. The customer still sees it.", "Row removed; Open 0, In Progress 3, Resolved 0 and Critical 1; the customer list still shows the ticket.", "Pass", "Sanchez, D."],
     ["UAT-026", "BR-014", "Functional", "Open /portal/complaints?state=empty (preview state).", "Preview empty state with the note and a Submit a Complaint button.", "Preview empty state and CTA shown.", "Pass", "Sanchez, D."],
     ["UAT-027", "BR-015", "Usability", "Open the staff dashboard at 393 px width.", "Table rows become labelled cards. No horizontal scroll.", "Cards shown with field labels; no horizontal scroll.", "Pass", "Sanchez, D."],
     ["UAT-028", "BR-015", "Usability", "Open a ticket at 393 px width.", "Detail becomes a full-screen sheet. Close and status control remain reachable.", "Sheet filled 393 × 852; controls reachable.", "Pass", "Sanchez, D."],

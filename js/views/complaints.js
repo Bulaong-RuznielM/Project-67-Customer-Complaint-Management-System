@@ -110,6 +110,15 @@
       });
     }
 
+    lookupButton.addEventListener('click', lookup);
+
+    lookupInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        lookup();
+      }
+    });
+
     if (previewEmpty) {
       return;
     }
@@ -161,14 +170,6 @@
       });
     }
 
-    lookupButton.addEventListener('click', lookup);
-
-    lookupInput.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        lookup();
-      }
-    });
   }
 
   CCMS.Views = CCMS.Views || {};

@@ -63,7 +63,7 @@ module.exports = {
     ["Email, social media, phone and chat intake", "Future phase. Version 1 is the web portal only."],
     ["NLP or machine-learning classification and auto-routing", "Future phase. No model is included."],
     ["Agent assignment, teams and workload balancing", "Future phase. There is one staff queue and no assignee field."],
-    ["SLA timers and automatic escalation", "Future phase. No timer, supervisor role or escalation rule exists."],
+    ["SLA timers and automatic escalation", "Future phase. No in-app timer, supervisor role or automatic escalation exists."],
     ["Knowledge base, decision support and authority limits", "Future phase. No internal tooling is included."],
     ["Compensation approvals and response templates", "Future phase. No financial or template features exist."],
     ["Customer satisfaction surveys at closure", "Future phase. Closing is a status change only."],
@@ -130,8 +130,8 @@ module.exports = {
     ["NFR-002", "Performance", "Simulated API latency is 110–260 ms. First load target is under 2 seconds on broadband. Filter changes complete under 1 second."],
     ["NFR-003", "Compliance and audit", "Ticket creation and status changes record actor, timestamp and message. Logins and field edits are not audited. A real deployment would fall under the Data Privacy Act of 2012 (RA 10173) and need a retention policy."],
     ["NFR-004", "Availability", "Static hosting on Vercel; target 99.5% during the demo period; no formal SLA. The local dev server is the fallback."],
-    ["NFR-005", "Accessibility", "Keyboard operable, visible focus, labelled controls, live regions for asynchronous messages. Lighthouse accessibility 100 on audited screens."],
-    ["NFR-006", "Compatibility", "Current Chrome, Edge, Firefox and Safari; 393 px to 1440 px; no Internet Explorer support."],
+    ["NFR-005", "Accessibility", "Keyboard operable, visible focus, labelled controls, live regions for asynchronous messages. Target: Lighthouse accessibility 100 on the audited screens."],
+    ["NFR-006", "Compatibility", "Current Chrome and Edge tested; Firefox and Safari by CSS inspection only; 393 px to 1440 px; no Internet Explorer support."],
     ["NFR-007", "Data persistence", "Data persists in browser localStorage across reloads. Clearing site data resets it. No cross-device sync."],
     ["NFR-008", "Maintainability", "Layered source (config, database, server, UI, views), one configuration file for brand, roles, categories and messages, and an editing guide in docs/EDITING.md."],
     ["NFR-009", "Usability", "Every validation message states the fix. Focus moves to the first error. Reset asks for confirmation."],
@@ -283,7 +283,7 @@ module.exports = {
   ],
 
   revisions: [
-    ["0.1", "—", "Business analysis", "Initial draft."],
+    ["0.1", "Draft date", "Business analysis", "Initial draft."],
     ["1.1", "Current date", "Business analysis", "Restructured to the BRD template; scoped version 1 to the built system; added requirement IDs, acceptance criteria, data, NFR, risk and traceability sections; corrected references."]
   ],
 

@@ -59,6 +59,7 @@
             value: defaults.name,
             placeholder: 'e.g. Maria Santos',
             autocomplete: 'name',
+            readonly: true,
             required: true
           }) +
           UI.field({
@@ -71,6 +72,7 @@
             autocomplete: 'email',
             inputmode: 'email',
             spellcheck: false,
+            readonly: true,
             required: true
           }) +
           UI.field({
