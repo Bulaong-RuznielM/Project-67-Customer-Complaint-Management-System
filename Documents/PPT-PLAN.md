@@ -2,7 +2,7 @@
 
 **Deck:** one combined 16:9 PPTX
 **Audience:** Project 67 panel
-**Length:** 10 to 15 minutes including the live demo
+**Length:** about 15 minutes plus a short live demo
 **Version covered:** 1.1
 **Live demo:** https://project-67-apexcloud-ccms.vercel.app
 
@@ -35,7 +35,7 @@ The closing slides cover future work and lessons. The deck does not repeat the d
 | 14 | Future work | Omnichannel intake, NLP triage, assignment, SLA, surveys, analytics, real storage | Two-column list of six deferred items | 1:00 |
 | 15 | Close | Three handoff notes, live URL and QR, Q&A | Three notes and a QR code | 0:30 |
 
-Total speaking time is about 13:30, leaving a buffer for the live demo and questions.
+Total speaking time is about 15:00; add the live demo and questions on top.
 
 ## Demo choreography
 
@@ -60,7 +60,7 @@ The deck carries the screenshots, so the demo is optional and can fail safely.
 
 ## Speaker notes
 
-Every slide gets 2 to 4 sentences of speaker notes: the point, the evidence, and the transition. The notes are written for a 10 to 15 minute delivery, not a script to read word for word.
+Every slide gets 2 to 4 sentences of speaker notes: the point, the evidence, and the transition. The notes are written for a 15 minute delivery, not a script to read word for word.
 
 ## Assets
 
