@@ -13,6 +13,7 @@ async function build() {
   try { toc = JSON.parse(fs.readFileSync(path.join(__dirname, "uat-toc.json"), "utf8")); } catch (e) {}
 
   const date = K.today();
+  const shortDate = new Date().toISOString().slice(0, 10);
   const children = [];
 
   children.push(...K.cover({
@@ -85,7 +86,7 @@ async function build() {
       ["No open Critical or High defects", "Met: none open"],
       ["Agreed pass rate achieved (95%)", "Met: 100%"],
       ["Remaining Medium and Low defects have an agreed plan", "Met: none"],
-      ["Business sign-off received", "Approved; signatures collected on the printed copy"]
+      ["Business sign-off received", "Approved; typed signatures recorded in section 7"]
     ], [7680, 2400]),
     K.h2("2.3 Suspension and resumption"),
     K.p("Testing would pause if a Critical defect blocked more than 20% of cases, the environment was unavailable for more than two hours, or the test data was invalid. None of these occurred. Testing resumed on the same day after each test block.")
@@ -171,10 +172,11 @@ async function build() {
 
   /* 7 */
   children.push(
+    K.pageBreak(),
     K.h1("7. Sign-off"),
     K.p("By signing, the approver confirms that the system meets the agreed business requirements, subject to the accepted open items below."),
-    K.p("Accepted open items: none. Signatures are collected on the printed copy before submission."),
-    K.table(["Name", "Role", "Decision", "Signature", "Date"], C.signoff.map((row) => [row[0], row[1], row[2], "", ""]), [3000, 2600, 1800, 1680, 1000])
+    K.p("Accepted open items: none. Typed signatures are recorded in the table below."),
+    K.table(["Name", "Role", "Decision", "Signature", "Date"], C.signoff.map((row) => [row[0], row[1], row[2], row[0], shortDate]), [2800, 2400, 1800, 1480, 1600])
   );
 
   const doc = K.documentOptions({

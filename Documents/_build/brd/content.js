@@ -9,7 +9,7 @@ module.exports = {
     projectCode: "Project 67",
     company: "ApexCloud Solutions Inc.",
     version: "1.1",
-    status: "For review",
+    status: "Complete",
     owner: "Manalo, Rainzel Dane — Business Analysis",
     sponsor: "Bundang, Angelo",
     related:
@@ -24,7 +24,7 @@ module.exports = {
     ["Project code", "Project 67"],
     ["Document owner", "Manalo, Rainzel Dane — Business Analysis"],
     ["Business sponsor", "Bundang, Angelo"],
-    ["Version / status", "1.1 / For review"],
+    ["Version / status", "1.1 / Complete"],
     ["Related documents", "SDD, UAT Document, Support Document, Design-spec.md"],
     ["Repository", "github.com/Bulaong-RuznielM/Project-67-Customer-Complaint-Management-System"],
     ["Live demo", "project-67-apexcloud-ccms.vercel.app"]
@@ -275,11 +275,11 @@ module.exports = {
   ],
 
   openQuestions: [
-    ["1", "Should real file storage replace attachment metadata in a future phase?", "Developer", "TBD", "Open"],
-    ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "TBD", "Open"],
-    ["3", "Should email notifications be added for submission and status changes?", "Project manager", "TBD", "Open"],
-    ["4", "Should a data retention period be defined for a real deployment?", "Business analyst", "TBD", "Open"],
-    ["5", "Should analytics include root-cause categories?", "Business analyst", "TBD", "Open"]
+    ["1", "Should real file storage replace attachment metadata in a future phase?", "Developer", "TBD", "Deferred"],
+    ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "TBD", "Deferred"],
+    ["3", "Should email notifications be added for submission and status changes?", "Project manager", "TBD", "Deferred"],
+    ["4", "Should a data retention period be defined for a real deployment?", "Business analyst", "TBD", "Deferred"],
+    ["5", "Should analytics include root-cause categories?", "Business analyst", "TBD", "Deferred"]
   ],
 
   revisions: [

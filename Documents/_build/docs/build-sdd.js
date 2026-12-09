@@ -30,7 +30,7 @@ async function build() {
     eyebrow: "PROJECT 67",
     titleLines: ["ApexCloud Customer Complaint", "Management System"],
     subtitle: "Software Design Document",
-    versionLine: "Version 1.1   ·   Final draft   ·   " + date,
+    versionLine: "Version 1.1   ·   Complete   ·   " + date,
     meta: [
       ["Prepared by", "Chan, Camille Meirou — Developer"],
       ["Reviewed by", "Bulaong, Ruzniel (Project Manager) · Manalo, Rainzel Dane (Business Analysis) · Sanchez, Daphne (Tester)"],
@@ -260,19 +260,19 @@ async function build() {
     ...K.figure(path.join(SHOTS, "mobile-dashboard.png"), 220, 477, "Figure 7. SCR-04 at phone width. Stats are 2 × 2 and rows become cards."),
     K.h2("9.3 Open questions and decisions log"),
     K.table(["#", "Question or decision", "Owner", "Status"], [
-      ["1", "Should real file storage replace attachment metadata?", "Developer", "Open"],
-      ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "Open"],
-      ["3", "Should email notifications be added?", "Project manager", "Open"],
+      ["1", "Should real file storage replace attachment metadata?", "Developer", "Deferred"],
+      ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "Deferred"],
+      ["3", "Should email notifications be added?", "Project manager", "Deferred"],
       ["4", "Static SPA chosen over Next.js and PostgreSQL", "Developer", "Decided"],
       ["5", "History API chosen over hash routing", "Developer", "Decided"]
     ], [500, 6000, 2200, 1380]),
     K.h2("9.4 Approval"),
     K.p("Sign-off confirms that this design implements the agreed requirements for version 1.1."),
     K.table(["Reviewer", "Role", "Signature", "Date"], [
-      ["Bundang, Angelo", "Business sponsor", "", ""],
-      ["Bulaong, Ruzniel", "Project manager", "", ""],
-      ["Manalo, Rainzel Dane", "Business analyst", "", ""],
-      ["Sanchez, Daphne", "Tester", "", ""]
+      ["Bundang, Angelo", "Business sponsor", "Bundang, Angelo", date],
+      ["Bulaong, Ruzniel", "Project manager", "Bulaong, Ruzniel", date],
+      ["Manalo, Rainzel Dane", "Business analyst", "Manalo, Rainzel Dane", date],
+      ["Sanchez, Daphne", "Tester", "Sanchez, Daphne", date]
     ], [3000, 3000, 2080, 2000])
   );
 

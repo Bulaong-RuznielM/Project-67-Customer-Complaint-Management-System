@@ -6,7 +6,7 @@ module.exports = {
     ["Project code", "Project 67"],
     ["Author", "Chan, Camille Meirou — Developer"],
     ["Reviewers", "Bulaong, Ruzniel (Project Manager), Manalo, Rainzel Dane (Business Analysis), Sanchez, Daphne (Tester)"],
-    ["Version / status", "1.1 / Final draft"],
+    ["Version / status", "1.1 / Complete"],
     ["Related documents", "BRD, UAT Document, Support Document, Design-spec.md"]
   ],
 

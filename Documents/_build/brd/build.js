@@ -525,7 +525,7 @@ async function build() {
     p("The table records the milestone status. The presentation date is set by the school.", { after: 100 }),
     table(["Milestone", "Target date", "Owner"], C.milestones, [3400, 2200, 4480]),
     h2("8.4 Approval"),
-    p("Sign-off confirms that the requirements in section 6 are complete and agreed for version 1.", { after: 100 }),
+    p("Sign-off confirms that the requirements in section 6 are complete and agreed for version 1.1.", { after: 100 }),
     new Table({
       width: { size: CONTENT_W, type: WidthType.DXA },
       columnWidths: [3000, 3000, 2080, 2000],
@@ -545,8 +545,8 @@ async function build() {
           children: [
             makeCell(name, 3000),
             makeCell(role, 3000),
-            makeCell("", 2080),
-            makeCell("", 2000)
+            makeCell(name, 2080),
+            makeCell(date, 2000)
           ]
         }))
       ]
