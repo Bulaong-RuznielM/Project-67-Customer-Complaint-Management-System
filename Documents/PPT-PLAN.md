@@ -8,54 +8,56 @@
 
 ## Narrative
 
-One deck, two halves:
+The deck is about the working portal. The documents get three slides, then a reminder at the close.
 
-1. **The documents** (slides 2 to 10): what the business needed, how it was designed, how it was tested and supported.
-2. **The working portal** (slides 11 to 13): the actual customer and staff flows, with screenshots and a live demo.
+1. **Slides 2 to 3:** what was built, and the problem it answers.
+2. **Slides 4 to 10:** the portal, role by role: access, submission, tracking, the staff queue, triage, the edge states, responsive.
+3. **Slides 11 to 13:** the design decision, the test record and the scope limits.
+4. **Slides 14 to 15:** live demo handoff and close.
 
-The closing slides cover future work and lessons. The deck does not repeat the documents page by page. Each document gets one slide with the decision that matters.
+The eight-slide Document Summary covers the four documents in detail. This deck does not repeat it.
 
 ## Slide-by-slide
 
 | # | Slide | What it says | Visual | Time |
 |---|---|---|---|---|
 | 1 | Title | ApexCloud CCMS, Project 67, team, version 1.1, live URL | Brand block, large title, team by role | 0:30 |
-| 2 | At a glance | 16 requirements, 30 UAT cases, 100% pass; Part 1 documents, Part 2 working portal | Three stat cards and a two-part agenda | 0:30 |
-| 3 | The problem | Complaints arrive by email, chat and spreadsheets. No shared reference, no status, no history. | Two-column before/after, numbered pain points | 1:00 |
-| 4 | Scope | In v1: portal, roles, tickets, status, timeline, responsive. Out: omnichannel, NLP, assignment, SLA, surveys, analytics | Two columns, check and dot lists | 1:00 |
-| 5 | Users and access | Guest, customer, staff. Route guards, ownership scoping, staff code APEX2026 | Access table with routes and permissions | 0:45 |
-| 6 | Requirements | 16 BRs with MoSCoW and acceptance criteria; six core capabilities; every BR traced to UAT | Six requirement cards and a traceability strip | 1:00 |
-| 7 | Architecture | Four browser layers, simulated API, localStorage; Vercel and GitHub; why static SPA | The SDD architecture diagram, full height | 1:30 |
-| 8 | Data and status flow | Ticket ID format, Open to In Progress to Resolved to Closed, timeline events, closed archive | Lifecycle diagram and a ticket ID callout | 1:00 |
-| 9 | Testing | 30 cases, 30 passed, 22 Must-have, 0 open defects; two pre-UAT defects found and fixed | Four metrics and two labelled defect notes | 1:30 |
-| 10 | Support | Tier 1 to 3, P1 and P2 targets, rollback, backup limits, known Vercel Hobby constraints | Tier columns and a known-limits box | 1:00 |
-| 11 | Customer walkthrough | Submit, reference, track. Screenshots of the form and My Complaints | Two screenshots, three steps underneath | 1:30 |
-| 12 | Staff walkthrough | Dashboard, filters, detail, status update. Screenshots of the dashboard and detail | Two screenshots, three steps underneath | 1:30 |
-| 13 | Responsive | Table becomes cards, modal becomes a sheet; mobile dashboard | Phone screenshot and three breakpoint notes | 0:45 |
-| 14 | Future work | Omnichannel intake, NLP triage, assignment, SLA, surveys, analytics, real storage | Two-column list of six deferred items | 1:00 |
-| 15 | Close | Three handoff notes, live URL and QR, Q&A | Three notes and a QR code | 0:30 |
+| 2 | What we built | The portal in one sentence, then 16 requirements, 30 test cases, two roles; the four documents and what each proves | Three stat cards and four document rows | 1:00 |
+| 3 | The problem | Duplicate logs, unknown status, no audit trail. The fix is one reference both sides can quote | Three cards and a closing line | 0:45 |
+| 4 | Users and access | Guest, customer, staff. Route guard, API check, ownership 404, staff code, 8-hour session | Access table | 1:00 |
+| 5 | Submit a complaint | Profile prefilled, category and priority, description and consent, reference returned | Submit form screenshot, four steps | 1:30 |
+| 6 | Track it | Own tickets newest first, closed tickets stay visible, lookup by reference | My Complaints and customer detail screenshots | 1:00 |
+| 7 | Staff queue | Stats over active tickets, search three fields, combined filters, closed leaves the queue | Staff dashboard screenshot, four points | 1:30 |
+| 8 | Triage | Status change is the audit trail: actor, time, new status; same status writes nothing | Staff detail screenshot, three points | 1:30 |
+| 9 | Edge states | Validation errors, customer empty state, staff no-results; each one is a test case | Three screenshots | 1:00 |
+| 10 | Responsive | 860 px cards, 640 px sheet, one codebase | Mobile dashboard screenshot | 0:45 |
+| 11 | Design | Four layers in one tab; why a static SPA | SDD architecture diagram | 1:30 |
+| 12 | Testing | 30 cases, 30 passes, 22 Must-have, 0 open; two defects found and fixed | Four stats and two defect cards | 1:00 |
+| 13 | Scope | What it does not do, and what is deferred | Two columns | 0:45 |
+| 14 | Live demo | Customer then staff, two minutes; QR and URL | QR code and steps | 0:30 |
+| 15 | Close | Questions; the portal, the documents, one requirement set | Navy closing slide | 0:30 |
 
-Total speaking time is about 15:00; add the live demo and questions on top.
+Total speaking time is about 14:45. Add the live demo and questions on top.
 
 ## Demo choreography
 
 The deck carries the screenshots, so the demo is optional and can fail safely.
 
-- After slide 12, switch to the live app if the network is stable.
+- After slide 13, switch to the live app if the network is stable.
 - Customer: login, submit a ticket, note the reference, open My Complaints.
-- Staff: login, filter the queue, open the new ticket, change status to In Progress, show the timeline.
-- Return to slide 13, then close.
-- If the live app fails, stay on slides 11 to 13. The screenshots carry the same story.
+- Staff: login, find the new ticket, change status to In Progress, show the timeline event.
+- Return to slide 14 for the QR and URL, then close.
+- If the live app fails, stay on slides 5 to 10. The screenshots carry the same story.
 
 ## Design system
 
 - 16:9, 13.333 by 7.5 inches.
 - Background `#E7ECEF`; content cards white; accent `#A3CEF1`; primary `#274C77`; text `#141200`; muted `#5C6B7A`; border `#D1D9E0`.
-- Type: Arial or Segoe UI. Titles 30 to 32 pt navy, body 12 to 15 pt, captions 9.5 to 11 pt muted. Body text runs smaller only where the content is dense; check it at projection size.
+- Type: Arial. Titles 30 to 32 pt navy, body 12 to 15 pt, captions 9.5 to 11 pt muted. Body text runs smaller only where the content is dense; check it at projection size.
 - Section label 10 pt uppercase steel at the top left.
 - Footer: "Project 67 · ApexCloud CCMS" left, slide number right.
-- No animations, no clip art, no emoji. One idea per slide.
-- Screenshots sit on white cards with a 1 pt border. Desktop captures are 1440 by 1024; mobile is 393 by 852.
+- No animations, no clip art, no emoji. One idea per slide. No decorative accent bars.
+- Screenshots sit directly on the background; desktop captures are 1440 by 1024, mobile is 393 by 852.
 - Every data slide carries a small source line, for example "Source: UAT v1.1, 30 cases".
 
 ## Speaker notes
@@ -65,16 +67,17 @@ Every slide gets 2 to 4 sentences of speaker notes: the point, the evidence, and
 ## Assets
 
 - Architecture diagram from the SDD.
-- Screenshots: login, submit, complaints, staff dashboard, staff detail, mobile dashboard.
+- Screenshots: login, submit, submit-validation, complaints, complaints-empty, customer-detail, staff-dashboard, dashboard-no-results, staff-detail, mobile-dashboard.
 - QR code to the live URL.
 
 ## Build decisions
 
-1. The 15-slide flow was approved.
+1. The app-first flow was approved: three document slides, then the portal.
 2. Team names and roles are as shown on slide 1.
 3. Presentation date: December 2026.
-4. The QR code to the live demo is included on slide 15.
+4. The QR code to the live demo is included on slide 14.
 5. No school template was supplied, so the deck uses the ApexCloud brand.
+6. The Document Summary remains the document walkthrough, so this deck does not duplicate it.
 
 ## Final check
 

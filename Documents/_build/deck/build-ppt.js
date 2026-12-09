@@ -1,6 +1,7 @@
 /* ============================================================
    ApexCloud CCMS - Project 67 presentation
    15 slides, 16:9, ApexCloud brand, speaker notes on every slide.
+   App-first: three document slides, then the working portal.
    ============================================================ */
 
 const path = require("path");
@@ -79,16 +80,9 @@ function stat(slide, x, y, w, value, label) {
   });
 }
 
-function lineItem(slide, x, y, w, marker, markerColor, text, size, color) {
-  txt(slide, [
-    { text: marker + "  ", options: { color: markerColor, bold: true, fontSize: size } },
-    { text: text, options: { color: color || C.ink, fontSize: size } }
-  ], { x: x, y: y, w: w, h: 0.32, fontSize: size, color: C.ink });
-}
-
 function source(slide, text, y) {
   txt(slide, text, {
-    x: 0.55, y: y || 6.72, w: 9.0, h: 0.2,
+    x: 0.55, y: y || 6.72, w: 10.5, h: 0.2,
     fontSize: 9.5, color: C.muted
   });
 }
@@ -97,12 +91,19 @@ function notes(slide, text) {
   slide.addNotes(text);
 }
 
+function cell(text, options) {
+  return {
+    text: text,
+    options: Object.assign({
+      fontFace: F, fontSize: 11, color: C.ink,
+      margin: 0.08, valign: "middle"
+    }, options)
+  };
+}
+
 /* ---------- layouts ---------- */
 
-pres.defineSlideMaster({
-  title: "TITLE",
-  background: { color: C.navy }
-});
+pres.defineSlideMaster({ title: "TITLE", background: { color: C.navy } });
 
 pres.defineSlideMaster({
   title: "CONTENT",
@@ -111,8 +112,7 @@ pres.defineSlideMaster({
     {
       rect: {
         x: 0.55, y: 0.42, w: 0.4, h: 0.4,
-        fill: { color: C.navy },
-        line: { color: C.navy, width: 1 }
+        fill: { color: C.navy }, line: { color: C.navy, width: 1 }
       }
     },
     {
@@ -141,10 +141,7 @@ pres.defineSlideMaster({
   }
 });
 
-pres.defineSlideMaster({
-  title: "CLOSING",
-  background: { color: C.navy }
-});
+pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
 
 /* ---------- 1. title ---------- */
 
@@ -165,7 +162,7 @@ pres.defineSlideMaster({
     fontSize: 40, bold: true, color: C.card, lineSpacing: 46
   });
 
-  txt(s, "Business requirements, design, testing and a working portal", {
+  txt(s, "A working complaint portal, and the four documents behind it", {
     x: 0.9, y: 3.6, w: 11.2, h: 0.45,
     fontSize: 17, color: C.ice
   });
@@ -193,479 +190,388 @@ pres.defineSlideMaster({
     fontSize: 9.5, color: C.ice, align: "right"
   });
 
-  notes(s, "This is the ApexCloud complaint portal, built for Project 67. The deck covers the four documents first, then the working site. The team is listed by role; introduce each person as we go. Version 1.1 is the version deployed on Vercel today.");
+  notes(s, "This is the ApexCloud complaint portal, built for Project 67. Most of this deck is the working site: what a customer does, what staff do, and the decisions behind it. The four documents get three slides at the start and a mention at the end. The team is listed by role.");
 }
 
-/* ---------- 2. at a glance ---------- */
+/* ---------- 2. what we built, and the documents ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Overview", "Built to 16 requirements, tested in 30 cases");
+  header(s, "What we built", "A working portal, documented four ways");
 
-  stat(s, 0.55, 1.85, 3.95, "16", "business requirements, each with acceptance criteria");
-  stat(s, 4.69, 1.85, 3.95, "30", "UAT cases executed and passed");
-  stat(s, 8.83, 1.85, 3.95, "100%", "pass rate, zero open defects");
-
-  txt(s, "Part 1  ·  Documents", { x: 0.55, y: 3.85, w: 5.6, h: 0.32, fontSize: 17, bold: true, color: C.navy });
-  txt(s, "BRD  ·  SDD  ·  UAT  ·  Support Document", { x: 0.55, y: 4.3, w: 5.6, h: 0.35, fontSize: 13, color: C.muted });
-  txt(s, "The business case, the design, the test record and the support plan. All four are at version 1.1.", {
-    x: 0.55, y: 4.75, w: 5.55, h: 1.05, fontSize: 12, color: C.muted
+  txt(s, "Customers submit complaints and track them. Staff triage, filter and update them. One reference number ties both sides together.", {
+    x: 0.55, y: 1.72, w: 5.3, h: 1.35, fontSize: 15, color: C.ink, lineSpacing: 22
   });
 
-  txt(s, "Part 2  ·  Working portal", { x: 6.9, y: 3.85, w: 5.8, h: 0.32, fontSize: 17, bold: true, color: C.navy });
-  txt(s, "Customer  ·  Staff  ·  Phone", { x: 6.9, y: 4.3, w: 5.8, h: 0.35, fontSize: 13, color: C.muted });
-  txt(s, "Submit, track, triage and update a ticket. The same routes and rules at desktop and phone width.", {
-    x: 6.9, y: 4.75, w: 5.85, h: 1.05, fontSize: 12, color: C.muted
+  stat(s, 0.55, 3.35, 1.65, "16", "requirements");
+  stat(s, 2.35, 3.35, 1.65, "30", "test cases");
+  stat(s, 4.15, 3.35, 1.65, "2", "live roles");
+
+  txt(s, "Static single-page app on Vercel. No server to run, no database to provision.", {
+    x: 0.55, y: 5.15, w: 5.3, h: 0.6, fontSize: 11.5, color: C.muted, lineSpacing: 16
   });
 
-  txt(s, "Version 1.1  ·  all four documents complete  ·  deployed on Vercel", {
-    x: 0.55, y: 6.35, w: 12.2, h: 0.25,
-    fontSize: 10.5, color: C.muted
+  const docs = [
+    ["BRD", "Business Requirements", "15 pages · what the business needs"],
+    ["SDD", "Software Design", "19 pages · how it is built"],
+    ["UAT", "User Acceptance Testing", "12 pages · proof that it works"],
+    ["Support", "Support Document", "19 pages · how it is run"]
+  ];
+  docs.forEach((doc, index) => {
+    const y = 1.72 + index * 1.2;
+    card(s, 6.35, y, 6.4, 1.05, C.light);
+    txt(s, doc[0], { x: 6.55, y: y + 0.2, w: 1.3, h: 0.4, fontSize: 19, bold: true, color: C.navy });
+    txt(s, doc[1], { x: 7.95, y: y + 0.13, w: 4.5, h: 0.3, fontSize: 13, bold: true, color: C.ink });
+    txt(s, doc[2], { x: 7.95, y: y + 0.45, w: 4.5, h: 0.3, fontSize: 10.5, color: C.muted });
   });
 
-  notes(s, "Three numbers sum up the project: 16 business requirements, 30 UAT cases, 100 percent pass. The first half of the deck is the paper trail: BRD, SDD, UAT and support. The second half is the portal itself: customer, staff and phone.");
+  source(s, "Source: BRD v1.1, SDD v1.1, UAT v1.1, Support v1.1");
+  notes(s, "One sentence on what exists: a complaint portal that runs in a browser. The numbers are the spine of the documents: 16 requirements, 30 test cases, two roles. The four documents are the paper trail, not the product. Point at them once, then move to the app.");
 }
 
-/* ---------- 3. problem ---------- */
+/* ---------- 3. the problem ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "The problem", "Complaints live in email, chat and spreadsheets");
+  header(s, "The problem", "Complaints arrive everywhere. None of them connect.");
 
-  txt(s, "Today", { x: 0.55, y: 1.78, w: 5.4, h: 0.35, fontSize: 19, bold: true, color: C.navy });
-  const today = [
-    "Email, chat and spreadsheets hold the record.",
-    "No shared reference, so the same issue is logged twice.",
-    "Customers call or email to ask for status.",
-    "Closed cases are archived inconsistently."
+  const items = [
+    ["The same issue is logged twice", "Email, chat and a shared spreadsheet. No common reference, so duplicates look like new work."],
+    ["Nobody knows the status", "Customers chase updates. Staff rebuild the picture from memory before every call."],
+    ["Nothing is auditable", "No actor, no timestamp, no record of what changed or when."]
   ];
-  today.forEach((text, index) => {
-    txt(s, [
-      { text: (index + 1) + ".   ", options: { bold: true, color: C.steel, fontSize: 14.5 } },
-      { text: text, options: { color: C.ink, fontSize: 14.5 } }
-    ], {
-      x: 0.55, y: 2.45 + index * 0.95, w: 5.45, h: 0.55
-    });
+  items.forEach((item, index) => {
+    const x = 0.55 + index * 4.05;
+    card(s, x, 1.85, 3.85, 2.9, C.card);
+    txt(s, item[0], { x: x + 0.3, y: 2.1, w: 3.28, h: 0.9, fontSize: 17, bold: true, color: C.navy, lineSpacing: 22 });
+    txt(s, item[1], { x: x + 0.3, y: 3.05, w: 3.28, h: 1.5, fontSize: 12.5, color: C.ink, lineSpacing: 18 });
   });
 
-  txt(s, "In the portal", { x: 6.95, y: 1.78, w: 5.4, h: 0.35, fontSize: 19, bold: true, color: C.navy });
-  const withPortal = [
-    "The form captures the complaint and the triage data.",
-    "Every ticket gets a reference, ACC-2026-0143.",
-    "Customers see the status the staff set.",
-    "The timeline stays after the ticket closes."
-  ];
-  withPortal.forEach((text, index) => {
-    txt(s, text, {
-      x: 6.95, y: 2.45 + index * 0.95, w: 5.45, h: 0.55,
-      fontSize: 14.5, color: C.ink
-    });
+  txt(s, "The fix is not a form. It is one reference number that both sides can quote.", {
+    x: 0.55, y: 5.15, w: 12.2, h: 0.4, fontSize: 15, bold: true, color: C.navy
   });
 
-  source(s, "Source: BRD §2.3 and §2.4.");
-  notes(s, "Each complaint arrives in a different place: email, chat, a spreadsheet, someone's inbox. That is why the same issue gets logged twice and why customers call for status. The portal gives every complaint a single form, a reference number and a status customers can see. Point to the reference number; it is the customer's handle on the case.");
+  source(s, "Source: BRD §2.1 to §2.3");
+  notes(s, "Keep this short. The panel already knows complaint handling is messy. The three points set up the product: one intake, one status, one history. Do not read the cards.");
 }
 
-/* ---------- 4. scope ---------- */
+/* ---------- 4. roles ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Scope", "What version 1 includes, and what it leaves out");
+  header(s, "Users and access", "Three roles, three route boundaries");
 
-  txt(s, "In version 1", { x: 0.55, y: 1.78, w: 5.4, h: 0.35, fontSize: 19, bold: true, color: C.navy });
-  const inScope = [
-    "Customer submission and tracking",
-    "Staff queue with search and filters",
-    "Status updates and a timeline",
-    "Ownership scoping and role guards",
-    "Empty and no-results states",
-    "Responsive desktop and phone layouts"
-  ];
-  inScope.forEach((text, index) => {
-    lineItem(s, 0.55, 2.4 + index * 0.58, 5.5, "✓", C.green, text, 14);
-  });
-
-  txt(s, "Not in version 1", { x: 6.95, y: 1.78, w: 5.4, h: 0.35, fontSize: 19, bold: true, color: C.navy });
-  const outScope = [
-    "Email, social, phone and chat intake",
-    "NLP or machine-learning triage",
-    "Agent assignment and workload",
-    "SLA timers and escalation",
-    "Surveys, analytics and root cause",
-    "Compensation approvals and templates",
-    "Real file upload and storage"
-  ];
-  outScope.forEach((text, index) => {
-    lineItem(s, 6.95, 2.4 + index * 0.52, 5.5, "·", C.steel, text, 12.5, C.muted);
-  });
-
-  txt(s, "Source: BRD §4.1 and §4.2. The exclusions are recorded there; the three still-open questions are in SDD §9.3.", {
-    x: 0.55, y: 6.45, w: 12.2, h: 0.25,
-    fontSize: 10, color: C.muted
-  });
-
-  notes(s, "State the scope before anyone asks. Version 1 covers submission, tracking, the staff queue, status changes and the phone layout. Everything on the right is named in BRD §4.2 as out of scope and deferred in SDD §9.3. None of it is claimed in the demo.");
-}
-
-/* ---------- 5. users and access ---------- */
-
-{
-  const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Users and access", "Who can see what");
-
-  const head = (text) => ({
-    text: text,
-    options: { bold: true, color: C.card, fill: { color: C.navy }, fontSize: 10.5 }
-  });
-  const role = (text) => ({
-    text: text,
-    options: { bold: true, color: C.navy, fontSize: 13 }
-  });
-  const route = (text) => ({
-    text: text,
-    options: { color: C.muted, fontSize: 11.5 }
-  });
-  const body = (text) => ({
-    text: text,
-    options: { color: C.ink, fontSize: 12 }
-  });
-
+  const head = { bold: true, color: C.card, fill: C.navy, fontSize: 11.5 };
   const rows = [
-    [head("Role"), head("Routes"), head("Can do"), head("Cannot do")],
-    [role("Guest"), route("/login, /signup"), body("Log in or create an account"), body("Open the portal")],
-    [role("Customer"), route("/portal/*"), body("Submit, track and read own tickets"), body("See another customer's tickets")],
-    [role("Staff"), route("/staff/*"), body("View the active queue, search, filter, change status"), body("See closed tickets in the queue")]
+    [cell("Role", head), cell("Routes", head), cell("Can do", head), cell("Cannot do", head)],
+    [
+      cell("Guest", { bold: true, color: C.navy }),
+      cell("/login, /signup"),
+      cell("Log in or create an account"),
+      cell("Open the portal")
+    ],
+    [
+      cell("Customer", { bold: true, color: C.navy }),
+      cell("/portal/*"),
+      cell("Submit, track and read own tickets"),
+      cell("See another customer's tickets")
+    ],
+    [
+      cell("Staff", { bold: true, color: C.navy }),
+      cell("/staff/*"),
+      cell("View the active queue, search, filter, change status"),
+      cell("See closed tickets in the queue")
+    ]
   ];
 
   s.addTable(rows, {
-    x: 0.55, y: 1.55, w: 12.23,
-    colW: [2.0, 2.45, 4.0, 3.78],
-    rowH: [0.45, 0.95, 0.95, 0.95],
-    fontFace: F, fontSize: 12, color: C.ink,
-    border: { type: "solid", pt: 0.75, color: C.border },
+    x: 0.55, y: 1.8, w: 12.2,
+    colW: [2.4, 3.1, 3.9, 2.8],
+    border: { type: "solid", color: C.border, pt: 1 },
     fill: { color: C.card },
-    margin: 0.12,
-    valign: "middle",
-    autoPage: false
+    rowH: 0.62,
+    valign: "middle"
   });
 
-  card(s, 0.55, 5.25, 12.23, 0.8, C.light);
-  txt(s, "Route guards  ·  ownership scoping  ·  staff code APEX2026  ·  8-hour session", {
-    x: 0.85, y: 5.48, w: 11.6, h: 0.3,
-    fontSize: 12, bold: true, color: C.navy
+  txt(s, "Route guard before render · API check on every call · ownership scoping returns 404 · staff code APEX2026 · 8-hour session", {
+    x: 0.55, y: 4.55, w: 12.2, h: 0.7, fontSize: 12, color: C.muted, lineSpacing: 18
   });
 
-  source(s, "Source: BRD §6.8, SDD §4.7.");
-  notes(s, "Guests reach only login and registration. Customers see their own tickets. Staff see the active queue. The route guard enforces the first rule, the ownership check the second, and the staff code keeps staff registration closed. The session lasts eight hours.");
+  txt(s, "The guard stops the screen. The API stops the call. Both are needed.", {
+    x: 0.55, y: 5.35, w: 12.2, h: 0.35, fontSize: 13, bold: true, color: C.navy
+  });
+
+  source(s, "Source: BR-001, BR-002, UAT-008 to UAT-010");
+  notes(s, "Two stored roles, plus the guest state. The important line is the last one: the route guard is not the security model, the API check is. A customer who types a staff URL is redirected, and a customer who calls the API directly gets 404 for another customer's ticket.");
 }
 
-/* ---------- 6. requirements ---------- */
+/* ---------- 5. submit ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Requirements", "The 16 requirements, grouped by job");
+  header(s, "Customer flow", "Submit once. Get a reference you can quote.");
 
-  const reqs = [
-    ["BR-001 to 002", "Access and identity", "Login, sign-up, staff code, route guards, session."],
-    ["BR-003 to 005", "Submission", "One form, validation, a unique reference."],
-    ["BR-006 to 008", "Tracking", "Own list, lookup, read-only detail with timeline."],
-    ["BR-009 to 010", "Staff queue", "Stats, search, status and category filters."],
-    ["BR-011 to 013", "Status and history", "Status control, timeline event, closed archive."],
-    ["BR-014 to 016", "States and fit", "Empty, no-results, responsive, demo reset."]
+  s.addImage({ path: path.join(A, "submit.png"), x: 0.55, y: 1.8, w: 5.6, h: 3.98 });
+
+  const steps = [
+    ["Profile prefilled", "Name, email and company come from the account."],
+    ["Category and priority", "Five categories. Priority defaults to Normal."],
+    ["Description and consent", "20 characters minimum. Consent is required."],
+    ["Reference returned", "{CAT}-YYYY-NNNN, shown in a success alert."]
   ];
-  reqs.forEach((req, index) => {
-    const col = index % 3;
-    const row = Math.floor(index / 3);
-    const x = 0.55 + col * 4.14;
-    const y = 1.6 + row * 2.1;
-    card(s, x, y, 3.95, 1.9);
-    txt(s, req[0], { x: x + 0.25, y: y + 0.2, w: 3.45, h: 0.22, fontSize: 9.5, bold: true, color: C.steel, charSpacing: 1.0 });
-    txt(s, req[1], { x: x + 0.25, y: y + 0.5, w: 3.45, h: 0.35, fontSize: 15, bold: true, color: C.navy });
-    txt(s, req[2], { x: x + 0.25, y: y + 0.95, w: 3.45, h: 0.75, fontSize: 12, color: C.muted });
+  steps.forEach((step, index) => {
+    const y = 1.9 + index * 0.9;
+    txt(s, step[0], { x: 6.55, y: y, w: 6.0, h: 0.28, fontSize: 13.5, bold: true, color: C.navy });
+    txt(s, step[1], { x: 6.55, y: y + 0.28, w: 6.0, h: 0.3, fontSize: 11.5, color: C.ink });
   });
 
-  txt(s, "22 Must-have test cases  ·  8 Should or Could cases  ·  all 16 requirements traced", {
-    x: 0.55, y: 6.1, w: 12.2, h: 0.25,
-    fontSize: 10.5, color: C.muted
+  txt(s, "Six validation messages, each inline, with focus moved to the first invalid field.", {
+    x: 6.55, y: 5.55, w: 6.0, h: 0.6, fontSize: 11.5, color: C.muted, lineSpacing: 16
   });
-  source(s, "Source: BRD §6.1, SDD §8.", 6.45);
 
-  notes(s, "Do not read all sixteen requirements. These six groups cover them. Every BR has an ID, a priority and an acceptance criterion; SDD §8 maps each one to a UAT case. That mapping is what makes the 30 passes checkable.");
+  source(s, "Source: BR-003 to BR-005, UAT-011 to UAT-015");
+  notes(s, "This is the primary screen. Name and email are read-only because they come from the account. Category and priority capture triage at source. The reference number is what makes the ticket discussable, so say it out loud when it appears.");
 }
 
-/* ---------- 7. architecture ---------- */
+/* ---------- 6. track ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Architecture", "A static SPA with a simulated backend");
+  header(s, "Customer flow", "Every ticket, its status and its history");
 
-  card(s, 0.55, 1.72, 7.45, 5.2);
-  s.addImage({ path: path.join(A, "architecture.png"), x: 0.7, y: 1.82, w: 7.1, h: 4.97 });
+  s.addImage({ path: path.join(A, "complaints.png"), x: 0.55, y: 1.75, w: 5.5, h: 3.91 });
+  s.addImage({ path: path.join(A, "customer-detail.png"), x: 7.05, y: 1.75, w: 5.5, h: 3.91 });
+
+  txt(s, "Only your own tickets, newest first.", { x: 0.55, y: 5.82, w: 5.5, h: 0.3, fontSize: 11.5, bold: true, color: C.navy });
+  txt(s, "Closed tickets stay in the list.", { x: 7.05, y: 5.82, w: 5.5, h: 0.3, fontSize: 11.5, bold: true, color: C.navy });
+  txt(s, "Lookup by reference opens the same read-only detail. Another customer's ticket returns not found, not a permission error.", {
+    x: 0.55, y: 6.15, w: 12.0, h: 0.4, fontSize: 11, color: C.muted
+  });
+
+  source(s, "Source: BR-006 to BR-008, UAT-016 to UAT-019");
+  notes(s, "Two screens, one story: the list is scoped to the signed-in account, and the detail is read-only. The lookup bar matters because it answers the question a customer actually asks, which is where is my ticket. Closed tickets staying visible is deliberate.");
+}
+
+/* ---------- 7. staff queue ---------- */
+
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  header(s, "Staff flow", "Four stats, three filters, one queue");
+
+  s.addImage({ path: path.join(A, "staff-dashboard.png"), x: 0.55, y: 1.8, w: 5.5, h: 3.91 });
 
   const points = [
-    ["The browser runs the app", "Views, router and API client load as static files."],
-    ["Data stays in localStorage", "Tickets survive reloads without a server database."],
-    ["Vercel serves, GitHub deploys", "A push to main publishes the site."]
+    ["Stats over active tickets", "Open, In Progress, Resolved and Critical priority."],
+    ["Search three fields", "Reference, subject or customer name."],
+    ["Filters combine", "Status and category narrow the list with AND."],
+    ["Closed leaves the queue", "The owning customer still sees it."]
   ];
   points.forEach((point, index) => {
-    const y = 1.72 + index * 1.0;
-    txt(s, point[0], { x: 8.2, y: y, w: 4.55, h: 0.28, fontSize: 13.5, bold: true, color: C.navy });
-    txt(s, point[1], { x: 8.2, y: y + 0.3, w: 4.55, h: 0.5, fontSize: 12, color: C.muted });
+    const y = 1.95 + index * 0.92;
+    txt(s, point[0], { x: 6.55, y: y, w: 6.0, h: 0.28, fontSize: 13.5, bold: true, color: C.navy });
+    txt(s, point[1], { x: 6.55, y: y + 0.28, w: 6.0, h: 0.32, fontSize: 11.5, color: C.ink });
   });
 
-  card(s, 8.2, 4.65, 4.55, 1.75, C.light);
-  txt(s, "Why static", { x: 8.43, y: 4.82, w: 4.1, h: 0.25, fontSize: 12, bold: true, color: C.navy });
-  txt(s, "A server-side demo database would reset on each deploy and need paid hosting. localStorage keeps the data in the browser, so the whole site runs on Vercel's free tier.", {
-    x: 8.43, y: 5.12, w: 4.1, h: 1.15, fontSize: 11, color: C.muted
-  });
-
-  source(s, "Source: SDD §3, Figure 1.", 6.55);
-  notes(s, "Walk the diagram from the top: views, router, API client, mock API and services, database engine, localStorage. Vercel serves the static files and GitHub triggers the deploy. The callout explains why there is no application server or external database.");
+  source(s, "Source: BR-009, BR-010, BR-013, UAT-020 to UAT-022");
+  notes(s, "Stats are computed over active tickets only, so closing a ticket moves the numbers. Filters combine rather than replace, which is the difference between a demo and something usable. Point at the four cards, then the filter bar, then stop.");
 }
 
-/* ---------- 8. data and status ---------- */
+/* ---------- 8. triage ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Data and workflow", "What happens to a ticket");
+  header(s, "Staff flow", "The status change is the audit trail");
 
-  card(s, 0.55, 1.72, 4.55, 0.95);
-  txt(s, "ACC-2026-0143", { x: 0.8, y: 1.85, w: 4.0, h: 0.45, fontFace: "Courier New", fontSize: 20, bold: true, color: C.navy });
-  txt(s, "category  ·  year  ·  sequence", { x: 0.8, y: 2.32, w: 4.0, h: 0.22, fontSize: 9.5, color: C.muted });
+  s.addImage({ path: path.join(A, "staff-detail.png"), x: 0.55, y: 1.8, w: 5.5, h: 3.91 });
 
-  const steps = [
-    ["Open", "New, not yet picked up."],
-    ["In Progress", "A staff member is working it."],
-    ["Resolved", "A fix is confirmed."],
-    ["Closed", "Archived from the active queue."]
+  const points = [
+    ["Any status to any status", "Only staff see the control."],
+    ["Every change writes an event", "Actor, time and the new status in the timeline."],
+    ["Last updated moves", "The queue and the stats refresh on close."]
   ];
-  steps.forEach((step, index) => {
-    const x = 0.55 + index * 2.85;
-    card(s, x, 2.95, 2.55, 1.05);
-    txt(s, step[0], { x: x + 0.18, y: 3.12, w: 2.2, h: 0.3, fontSize: 13, bold: true, color: C.navy });
-    txt(s, step[1], { x: x + 0.18, y: 3.45, w: 2.2, h: 0.45, fontSize: 9.5, color: C.muted });
-    if (index < 3) {
-      txt(s, "→", { x: x + 2.58, y: 3.25, w: 0.25, h: 0.25, fontSize: 16, color: C.steel });
-    }
+  points.forEach((point, index) => {
+    const y = 1.95 + index * 1.05;
+    txt(s, point[0], { x: 6.55, y: y, w: 6.0, h: 0.3, fontSize: 13.5, bold: true, color: C.navy });
+    txt(s, point[1], { x: 6.55, y: y + 0.3, w: 6.0, h: 0.4, fontSize: 11.5, color: C.ink, lineSpacing: 16 });
   });
 
-  const blocks = [
-    ["Timeline", "Actor, status and time are recorded."],
-    ["Queue", "Closed tickets drop out of stats and filters."],
-    ["Archive", "Customers keep closed tickets in My Complaints."]
-  ];
-  blocks.forEach((block, index) => {
-    const x = 0.55 + index * 4.14;
-    txt(s, block[0], { x: x, y: 4.65, w: 3.8, h: 0.3, fontSize: 14, bold: true, color: C.navy });
-    txt(s, block[1], { x: x, y: 5.0, w: 3.75, h: 0.8, fontSize: 11.5, color: C.muted });
+  txt(s, "Setting the same status again writes nothing. That is what keeps the timeline honest.", {
+    x: 6.55, y: 5.35, w: 6.0, h: 0.6, fontSize: 11.5, color: C.muted, lineSpacing: 16
   });
 
-  source(s, "Source: SDD §4.2 and §4.4.4.");
-  notes(s, "The ticket ID is the customer's handle; the status is the staff's. Each status change writes a timeline event with the actor and time. Closing removes the ticket from the active queue and from the stats, but the customer keeps it in My Complaints.");
+  source(s, "Source: BR-011, BR-012, UAT-023, UAT-024");
+  notes(s, "This screen is the audit trail. The status change is a real state machine, and each change appends an event with an actor and a timestamp. Re-selecting the same status writes nothing, so the timeline does not fill with noise. This is the behaviour BR-012 describes.");
 }
 
-/* ---------- 9. testing ---------- */
+/* ---------- 9. edge cases ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Testing", "All 30 UAT cases passed");
+  header(s, "The details", "The states that decide whether it feels finished");
 
-  const stats = [
-    ["30", "test cases"],
-    ["30", "passed"],
-    ["22", "Must-have cases"],
-    ["0", "open defects"]
+  s.addImage({ path: path.join(A, "submit-validation.png"), x: 0.55, y: 1.8, w: 3.9, h: 2.77 });
+  s.addImage({ path: path.join(A, "complaints-empty.png"), x: 4.72, y: 1.8, w: 3.9, h: 2.77 });
+  s.addImage({ path: path.join(A, "dashboard-no-results.png"), x: 8.89, y: 1.8, w: 3.9, h: 2.77 });
+
+  txt(s, "Validation: six inline errors", { x: 0.55, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
+  txt(s, "Customer empty state", { x: 4.72, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
+  txt(s, "Staff no-results state", { x: 8.89, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
+
+  txt(s, "Blank tables are ambiguous. Each state says what happened and what to do next, and each one is a test case.", {
+    x: 0.55, y: 5.2, w: 12.2, h: 0.5, fontSize: 13, color: C.ink
+  });
+
+  source(s, "Source: BR-004, BR-014, UAT-012 to UAT-015, UAT-022, UAT-026");
+  notes(s, "These are the screens that separate a finished product from a prototype. Errors are inline and focused, the empty state offers the next action, and the no-results state offers a way back. All three are specified and tested, not improvised.");
+}
+
+/* ---------- 10. responsive ---------- */
+
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  header(s, "Responsive", "Same routes, same rules, at phone width");
+
+  s.addImage({ path: path.join(A, "mobile-dashboard.png"), x: 0.9, y: 1.75, w: 2.1, h: 4.55 });
+
+  const points = [
+    ["860 px", "Tables become labelled cards. No horizontal scrolling."],
+    ["640 px", "The detail modal becomes a full-screen sheet."],
+    ["Same code", "One set of routes and guards, not a separate mobile build."]
   ];
-  stats.forEach((item, index) => {
-    stat(s, 0.55 + index * 3.11, 1.65, 2.9, item[0], item[1]);
+  points.forEach((point, index) => {
+    const y = 1.95 + index * 1.35;
+    txt(s, point[0], { x: 3.6, y: y, w: 2.0, h: 0.4, fontSize: 22, bold: true, color: C.navy });
+    txt(s, point[1], { x: 5.8, y: y + 0.05, w: 6.9, h: 0.6, fontSize: 12.5, color: C.ink, lineSpacing: 17 });
   });
 
-  txt(s, "What we tested", { x: 0.55, y: 3.55, w: 5.4, h: 0.3, fontSize: 16, bold: true, color: C.navy });
-  const tested = [
-    "Functional requirements",
-    "Negative and boundary inputs",
-    "Role and access rules",
-    "End-to-end submission and status change",
-    "Empty and no-results states",
-    "Usability at desktop and phone widths"
-  ];
-  tested.forEach((item, index) => {
-    lineItem(s, 0.55, 4.05 + index * 0.38, 5.4, "·", C.steel, item, 12.5);
+  source(s, "Source: BR-015, UAT-027, UAT-028");
+  notes(s, "This is one deck trick worth thirty seconds: the same dashboard at phone width. The table becomes cards, the modal becomes a sheet, and there is no second codebase. The breakpoints are CSS, not a separate app.");
+}
+
+/* ---------- 11. architecture ---------- */
+
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  header(s, "Design", "Four layers, one browser tab");
+
+  s.addImage({ path: path.join(A, "architecture.png"), x: 6.5, y: 1.75, w: 6.2, h: 4.34 });
+
+  txt(s, "Views and UI", { x: 0.55, y: 1.85, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Screen modules and shared components.", { x: 0.55, y: 2.12, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
+  txt(s, "API client", { x: 0.55, y: 2.55, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "The only surface the views can call.", { x: 0.55, y: 2.82, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
+  txt(s, "Simulated server", { x: 0.55, y: 3.25, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Route table, role checks, business rules, latency.", { x: 0.55, y: 3.52, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
+  txt(s, "Database engine", { x: 0.55, y: 3.95, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Tables, constraints, sequences, transactions, localStorage.", { x: 0.55, y: 4.22, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
+
+  txt(s, "Why a static SPA", { x: 0.55, y: 4.75, w: 5.6, h: 0.3, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Vercel cannot persist a server database between requests. A hosted one needs an account, which breaks the demo offline. The browser is the only place the data really persists.", {
+    x: 0.55, y: 5.05, w: 5.6, h: 1.1, fontSize: 10.5, color: C.muted, lineSpacing: 15
   });
 
-  txt(s, "Fixed before UAT", { x: 6.95, y: 3.55, w: 5.4, h: 0.3, fontSize: 16, bold: true, color: C.navy });
-  txt(s, "Critical", { x: 6.95, y: 4.05, w: 5.4, h: 0.25, fontSize: 11.5, bold: true, color: C.navy });
-  txt(s, "Deep links loaded assets from the wrong path on Vercel. Root-absolute paths and history-only routing fixed it.", {
-    x: 6.95, y: 4.32, w: 5.4, h: 0.6, fontSize: 11.5, color: C.muted
+  source(s, "Source: SDD §3 and §3.5, Figure 1");
+  notes(s, "The stack is deliberately shaped like a real one: views, an API client, a server, and a database. The difference is where it runs. Be honest about the trade: Vercel cannot persist a fake server database, so the data lives in the browser and the demo works offline.");
+}
+
+/* ---------- 12. testing ---------- */
+
+{
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  header(s, "Testing", "30 cases, 30 passes, 0 open defects");
+
+  stat(s, 0.55, 1.85, 2.8, "30", "test cases");
+  stat(s, 3.55, 1.85, 2.8, "30", "passed");
+  stat(s, 6.55, 1.85, 2.8, "22", "Must-have cases");
+  stat(s, 9.55, 1.85, 2.8, "0", "open defects");
+
+  card(s, 0.55, 3.85, 6.0, 1.55, C.light);
+  txt(s, "Fixed before UAT: Critical", { x: 0.8, y: 4.0, w: 5.5, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Deep links loaded assets from the wrong path on Vercel. Root-absolute paths and history routing fixed it.", {
+    x: 0.8, y: 4.3, w: 5.5, h: 0.9, fontSize: 11, color: C.ink, lineSpacing: 15
   });
-  txt(s, "High", { x: 6.95, y: 5.1, w: 5.4, h: 0.25, fontSize: 11.5, bold: true, color: C.navy });
+
+  card(s, 6.75, 3.85, 6.0, 1.55, C.light);
+  txt(s, "Fixed before UAT: High", { x: 7.0, y: 4.0, w: 5.5, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
   txt(s, "A rejected async login escaped the API wrapper and left the button disabled. The API now returns a structured error.", {
-    x: 6.95, y: 5.37, w: 5.4, h: 0.6, fontSize: 11.5, color: C.muted
+    x: 7.0, y: 4.3, w: 5.5, h: 0.9, fontSize: 11, color: C.ink, lineSpacing: 15
   });
 
-  source(s, "Source: UAT v1.1, §5.2; 30 cases.");
-  notes(s, "Thirty cases, thirty passes, no open defects. The two defects on the right were found before UAT and fixed; both are recorded in the UAT document. The pass rate reflects those fixes, and the record shows what changed.");
+  txt(s, "Every case names the requirement it proves. Nothing is marked passed without a recorded result.", {
+    x: 0.55, y: 5.7, w: 12.2, h: 0.35, fontSize: 12.5, color: C.ink
+  });
+
+  source(s, "Source: UAT v1.1 §5.2, §6");
+  notes(s, "Four numbers, then two defects worth telling. Both were found before UAT and fixed, and the UAT records them rather than hiding them. The point is the trace: every case names the requirement it proves. If asked, the defect table is UAT section 5.2.");
 }
 
-/* ---------- 10. support ---------- */
+/* ---------- 13. scope limits ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Support", "Support for a five-person team");
+  header(s, "Scope", "What it does not do, and why");
 
-  const tiers = [
-    ["Tier 1", "Support", "First contact, known fixes, evidence."],
-    ["Tier 2", "BA + Tester", "Expected behaviour, reproduce, regress."],
-    ["Tier 3", "Developer", "Fix, deploy, roll back."]
+  card(s, 0.55, 1.8, 6.0, 3.7, C.card);
+  txt(s, "Not in this build", { x: 0.85, y: 2.0, w: 5.4, h: 0.35, fontSize: 15, bold: true, color: C.navy });
+  const no = [
+    "Email, chat or phone intake",
+    "Real file storage; metadata only",
+    "Agent assignment and workload",
+    "SLA timers or automatic escalation",
+    "A server database outside the browser"
   ];
-  tiers.forEach((tier, index) => {
-    const x = 0.55 + index * 4.14;
-    txt(s, tier[0], { x: x, y: 1.65, w: 3.8, h: 0.22, fontSize: 10, bold: true, color: C.steel, charSpacing: 1.0 });
-    txt(s, tier[1], { x: x, y: 1.95, w: 3.8, h: 0.35, fontSize: 16, bold: true, color: C.navy });
-    txt(s, tier[2], { x: x, y: 2.42, w: 3.7, h: 0.7, fontSize: 12, color: C.muted });
+  no.forEach((item, index) => {
+    txt(s, "·  " + item, { x: 0.85, y: 2.55 + index * 0.52, w: 5.4, h: 0.4, fontSize: 12, color: C.ink });
   });
 
-  txt(s, "Targets", { x: 0.55, y: 3.85, w: 5.4, h: 0.3, fontSize: 16, bold: true, color: C.navy });
-  const targets = [
-    ["P1", "30 min response  ·  4 h resolution"],
-    ["P2", "2 h response  ·  1 business day"],
-    ["P3", "1 business day  ·  3 business days"]
+  card(s, 6.75, 1.8, 6.0, 3.7, C.card);
+  txt(s, "Deferred to a later phase", { x: 7.05, y: 2.0, w: 5.4, h: 0.35, fontSize: 15, bold: true, color: C.navy });
+  const later = [
+    "Omnichannel intake",
+    "NLP or machine-learning triage",
+    "Assignment and workload balancing",
+    "Surveys, analytics and root cause",
+    "Compensation approvals and templates"
   ];
-  targets.forEach((target, index) => {
-    txt(s, target[0], { x: 0.55, y: 4.35 + index * 0.45, w: 0.5, h: 0.25, fontSize: 11.5, bold: true, color: C.steel });
-    txt(s, target[1], { x: 1.1, y: 4.35 + index * 0.45, w: 5.0, h: 0.25, fontSize: 11.5, color: C.muted });
+  later.forEach((item, index) => {
+    txt(s, "·  " + item, { x: 7.05, y: 2.55 + index * 0.52, w: 5.4, h: 0.4, fontSize: 12, color: C.ink });
   });
 
-  card(s, 6.95, 3.85, 5.85, 2.3, C.light);
-  txt(s, "Known limits", { x: 7.2, y: 4.05, w: 5.35, h: 0.3, fontSize: 16, bold: true, color: C.navy });
-  const limits = [
-    "No 24/7 cover: support hours only.",
-    "Hobby runtime logs keep one hour.",
-    "No native uptime alerts; manual checks.",
-    "No encryption at rest in the demo."
-  ];
-  limits.forEach((item, index) => {
-    lineItem(s, 7.2, 4.55 + index * 0.38, 5.3, "·", C.steel, item, 11.5, C.muted);
+  txt(s, "Every exclusion is written down in BRD 4.2, so nobody assumes it was forgotten.", {
+    x: 0.55, y: 5.7, w: 12.2, h: 0.35, fontSize: 12.5, color: C.ink
   });
 
-  source(s, "Source: Support Document §2, §5 and §12.2.");
-  notes(s, "Tier 1 is the support member, Tier 2 the BA and tester, Tier 3 the developer. P1 targets a 30-minute response and a four-hour resolution. The limits on the right are recorded in the support document: no 24/7 cover, one-hour logs on Hobby, no uptime alerts, no encryption at rest.");
+  source(s, "Source: BRD §4.2, SDD §2.3, Support §12.2");
+  notes(s, "Say plainly what the demo does not do. The spec asked for a full stack; we built a static one and documented why. Every exclusion is in BRD 4.2 with a reason, and the support document lists the operational limits. Nobody is surprised later.");
 }
 
-/* ---------- 11. customer walkthrough ---------- */
+/* ---------- 14. live demo ---------- */
 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Customer walkthrough", "Submit a complaint, then track it");
+  header(s, "Live demo", "Two minutes, two roles");
 
-  card(s, 0.55, 1.72, 5.7, 4.0);
-  s.addImage({ path: path.join(A, "submit.png"), x: 0.65, y: 1.82, w: 5.5, h: 3.91 });
-  txt(s, "SCR-02  ·  Submit a Complaint", { x: 0.55, y: 5.78, w: 5.7, h: 0.22, fontSize: 9.5, color: C.muted });
-
-  card(s, 6.95, 1.72, 5.7, 4.0);
-  s.addImage({ path: path.join(A, "complaints.png"), x: 7.05, y: 1.82, w: 5.5, h: 3.91 });
-  txt(s, "SCR-03  ·  My Complaints", { x: 6.95, y: 5.78, w: 5.7, h: 0.22, fontSize: 9.5, color: C.muted });
-
-  const steps = [
-    ["1", "Submit", "Prefilled profile, category, priority, consent."],
-    ["2", "Note the reference", "The success alert returns the ticket ID."],
-    ["3", "Track", "Status and timeline, read-only."]
-  ];
-  steps.forEach((step, index) => {
-    const x = 0.55 + index * 4.14;
-    txt(s, step[0], { x: x, y: 6.05, w: 0.3, h: 0.3, fontSize: 14, bold: true, color: C.steel });
-    txt(s, step[1], { x: x + 0.35, y: 6.03, w: 3.6, h: 0.25, fontSize: 11.5, bold: true, color: C.navy });
-    txt(s, step[2], { x: x + 0.35, y: 6.3, w: 3.6, h: 0.35, fontSize: 9.5, color: C.muted });
+  txt(s, "Customer", { x: 0.55, y: 1.85, w: 5.0, h: 0.3, fontSize: 13.5, bold: true, color: C.navy });
+  txt(s, "Log in, submit a complaint, note the reference, open My Complaints.", {
+    x: 0.55, y: 2.18, w: 5.6, h: 0.7, fontSize: 12, color: C.ink, lineSpacing: 17
   });
 
-  source(s, "Source: live app at 1440 × 1024.", 6.85);
-  notes(s, "The form arrives prefilled with the customer's profile. They choose a category and priority and confirm consent. The success message returns the ticket ID, and My Complaints shows only their tickets, including closed ones.");
-}
-
-/* ---------- 12. staff walkthrough ---------- */
-
-{
-  const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Staff walkthrough", "How staff work a ticket");
-
-  card(s, 0.55, 1.72, 5.7, 4.0);
-  s.addImage({ path: path.join(A, "staff-dashboard.png"), x: 0.65, y: 1.82, w: 5.5, h: 3.91 });
-  txt(s, "SCR-04  ·  Support Dashboard", { x: 0.55, y: 5.78, w: 5.7, h: 0.22, fontSize: 9.5, color: C.muted });
-
-  card(s, 6.95, 1.72, 5.7, 4.0);
-  s.addImage({ path: path.join(A, "staff-detail.png"), x: 7.05, y: 1.82, w: 5.5, h: 3.91 });
-  txt(s, "SCR-05S  ·  Ticket Detail", { x: 6.95, y: 5.78, w: 5.7, h: 0.22, fontSize: 9.5, color: C.muted });
-
-  const steps = [
-    ["1", "Filter", "Search, status and category combine."],
-    ["2", "Open", "Meta, description and timeline."],
-    ["3", "Update", "Status change writes an event."]
-  ];
-  steps.forEach((step, index) => {
-    const x = 0.55 + index * 4.14;
-    txt(s, step[0], { x: x, y: 6.05, w: 0.3, h: 0.3, fontSize: 14, bold: true, color: C.steel });
-    txt(s, step[1], { x: x + 0.35, y: 6.03, w: 3.6, h: 0.25, fontSize: 11.5, bold: true, color: C.navy });
-    txt(s, step[2], { x: x + 0.35, y: 6.3, w: 3.6, h: 0.35, fontSize: 9.5, color: C.muted });
+  txt(s, "Staff", { x: 0.55, y: 3.2, w: 5.0, h: 0.3, fontSize: 13.5, bold: true, color: C.navy });
+  txt(s, "Log in, find the new ticket, change the status, show the timeline event.", {
+    x: 0.55, y: 3.53, w: 5.6, h: 0.7, fontSize: 12, color: C.ink, lineSpacing: 17
   });
 
-  source(s, "Source: live app at 1440 × 1024.", 6.85);
-  notes(s, "The four stats show the workload. Search and the two filters narrow the queue. Opening a ticket shows the description and timeline; changing the status adds an event. If the live app is up, do this in the app instead of the screenshot.");
-}
-
-/* ---------- 13. responsive ---------- */
-
-{
-  const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Responsive", "The same rules on a phone");
-
-  card(s, 0.85, 1.72, 2.3, 4.65);
-  s.addImage({ path: path.join(A, "mobile-dashboard.png"), x: 0.95, y: 1.82, w: 2.1, h: 4.55 });
-  txt(s, "393 × 852", { x: 0.85, y: 6.45, w: 2.3, h: 0.2, fontSize: 9.5, color: C.muted, align: "center" });
-
-  const rules = [
-    ["Below 860 px", "Tables become labelled cards. No horizontal scrolling."],
-    ["Below 640 px", "The ticket modal becomes a full-screen sheet."],
-    ["Every width", "Actions stay reachable: submit, filter, status, close."]
-  ];
-  rules.forEach((rule, index) => {
-    const y = 1.8 + index * 1.45;
-    txt(s, rule[0], { x: 3.5, y: y, w: 9.2, h: 0.3, fontSize: 16, bold: true, color: C.navy });
-    txt(s, rule[1], { x: 3.5, y: y + 0.42, w: 9.2, h: 0.5, fontSize: 13, color: C.muted });
+  txt(s, "If the network fails, slides 5 to 9 carry the same story.", {
+    x: 0.55, y: 4.6, w: 5.6, h: 0.4, fontSize: 11.5, color: C.muted
   });
 
-  source(s, "Source: SDD §4.1; UAT-027 and UAT-028.");
-  notes(s, "The phone uses the same routes and permissions; only the layout changes. Below 860 pixels tables become labelled cards, and below 640 the ticket modal becomes a full-screen sheet. Submit, filter, status and close stay reachable at every width.");
-}
-
-/* ---------- 14. future ---------- */
-
-{
-  const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, "Future work", "What comes after version 1");
-
-  const future = [
-    ["Omnichannel intake", "Email, social, phone and chat in one queue."],
-    ["NLP triage", "Sentiment, topic and urgency at intake."],
-    ["Assignment", "Teams, workload and ownership."],
-    ["SLA and escalation", "Timers, supervisors and alerts."],
-    ["Surveys and analytics", "Closure feedback, trends, root cause."],
-    ["Real file storage", "Binary uploads and retention."]
-  ];
-  future.forEach((item, index) => {
-    const col = index % 2;
-    const row = Math.floor(index / 2);
-    const x = 0.55 + col * 6.2;
-    const y = 1.7 + row * 1.45;
-    txt(s, item[0], { x: x, y: y, w: 5.8, h: 0.3, fontSize: 16.5, bold: true, color: C.navy });
-    txt(s, item[1], { x: x, y: y + 0.42, w: 5.75, h: 0.5, fontSize: 13, color: C.muted });
+  s.addImage({ path: path.join(A, "qr.png"), x: 9.4, y: 1.85, w: 2.6, h: 2.6 });
+  txt(s, "project-67-apexcloud-ccms.vercel.app", {
+    x: 7.0, y: 4.6, w: 5.8, h: 0.35, fontSize: 11, color: C.muted, align: "center"
   });
 
-  txt(s, "Source: BRD §4.2 and SDD §2.3. None of these is in version 1.", {
-    x: 0.55, y: 6.2, w: 12.2, h: 0.25,
-    fontSize: 10.5, color: C.muted
-  });
-
-  notes(s, "These are the items we deliberately did not build. They are recorded as out of scope in the BRD and deferred in the SDD. None of them is claimed in the demo. If the panel asks what next, this is the list, in no particular order.");
+  source(s, "Live demo: https://project-67-apexcloud-ccms.vercel.app");
+  notes(s, "Switch to the live site here. Customer first: submit, quote the reference, show the list. Staff second: find the same ticket, move it to In Progress, show the new timeline event. If the network drops, stay on slides 5 to 9 and walk the screenshots instead.");
 }
 
 /* ---------- 15. close ---------- */
@@ -673,42 +579,26 @@ pres.defineSlideMaster({
 {
   const s = pres.addSlide({ masterName: "CLOSING" });
 
-  txt(s, "Notes for the next team", {
-    x: 0.9, y: 1.1, w: 7.6, h: 0.6,
-    fontSize: 30, bold: true, color: C.card
+  txt(s, "Questions", { x: 0.9, y: 1.9, w: 11.5, h: 1.0, fontSize: 44, bold: true, color: C.card });
+
+  txt(s, "A working portal, four documents, and one requirement set traced end to end.", {
+    x: 0.9, y: 3.05, w: 11.0, h: 0.5, fontSize: 17, color: C.ice
   });
 
-  const lessons = [
-    ["We cut scope in the BRD", "Every deferred item sits in BRD §4.2 with a reason. Nobody expects it in the demo."],
-    ["Every requirement has a test", "All 16 BRs map to UAT cases; 22 of the 30 were Must-have."],
-    ["The limits are in the support document", "One-hour logs, no 24/7 cover, no encryption at rest. The document says so first."]
-  ];
-  lessons.forEach((lesson, index) => {
-    const y = 2.1 + index * 1.25;
-    txt(s, lesson[0], { x: 0.9, y: y, w: 7.4, h: 0.32, fontSize: 16, bold: true, color: C.card });
-    txt(s, lesson[1], { x: 0.9, y: y + 0.38, w: 7.4, h: 0.65, fontSize: 11.5, color: C.ice });
+  txt(s, "project-67-apexcloud-ccms.vercel.app", {
+    x: 0.9, y: 4.05, w: 11.0, h: 0.35, fontSize: 15, bold: true, color: C.card
   });
 
-  card(s, 9.1, 1.4, 3.2, 4.0, C.card);
-  s.addImage({ path: path.join(A, "qr.png"), x: 9.35, y: 1.65, w: 2.7, h: 2.7 });
-  txt(s, "Live demo", { x: 9.1, y: 4.5, w: 3.2, h: 0.25, fontSize: 11, bold: true, color: C.navy, align: "center" });
-  txt(s, "project-67-apexcloud-ccms.vercel.app", { x: 9.2, y: 4.8, w: 3.0, h: 0.45, fontSize: 8, color: C.muted, align: "center" });
-
-  txt(s, "Questions", { x: 0.9, y: 5.85, w: 7.0, h: 0.45, fontSize: 22, bold: true, color: C.ice });
-  txt(s, "Project 67  ·  ApexCloud Solutions Inc.  ·  Version 1.1", {
-    x: 0.9, y: 6.55, w: 8.0, h: 0.25,
-    fontSize: 9.5, color: C.ice
+  txt(s, "Project 67   ·   ApexCloud Solutions Inc.   ·   Version 1.1", {
+    x: 0.9, y: 6.75, w: 11.0, h: 0.25, fontSize: 10, color: C.ice
   });
 
-  notes(s, "Close with the three notes: scope cut in the BRD, every requirement mapped to a test, and limits recorded in the support document. Then point at the QR code. The demo is live if the network holds; if not, the screenshots on slides 11 to 13 carry the same story. Take questions.");
+  notes(s, "Close on the app, not the paperwork. The portal is live and the QR code is on the previous slide. Invite questions about the behaviour first; the documents are there for anything about process or scope.");
 }
 
-/* ---------- build ---------- */
+/* ---------- write ---------- */
 
 const output = path.join(__dirname, "ApexCloud_CCMS_Presentation_v1.1.pptx");
 pres.writeFile({ fileName: output }).then(() => {
   console.log("WROTE", output);
-}).catch((error) => {
-  console.error(error);
-  process.exit(1);
 });
