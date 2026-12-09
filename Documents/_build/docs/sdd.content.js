@@ -188,7 +188,7 @@ module.exports = {
     "UAT signed off with no open Critical or High defects",
     "Lighthouse accessibility and best practices checked",
     "Vercel deployment reached READY",
-    "Production URL opened and the three roles checked",
+    "Production URL opened and both roles checked",
     "Support and user documentation updated",
     "Team notified of the go-live URL"
   ],

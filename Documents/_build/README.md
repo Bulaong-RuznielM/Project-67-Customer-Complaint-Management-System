@@ -48,7 +48,7 @@ The build reads `toc.json` (BRD), `sdd-toc.json`, `uat-toc.json` and `support-to
 3. Update the matching JSON file.
 4. Rebuild and convert again so the printed TOC matches.
 
-The heading names and keys are in `check-toc.py` in the temp workspace, or can be read from each build script.
+To get the page for each heading, open the rebuilt DOCX in Word and read `Range.Information(3)` for every Heading 1 paragraph; that returns the physical page. The heading names and keys are declared in each build script.
 
 ## Screenshots
 

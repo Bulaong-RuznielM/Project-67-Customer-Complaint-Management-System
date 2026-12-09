@@ -13,7 +13,7 @@ Four documents and one presentation for the ApexCloud Customer Complaint Managem
 
 | File | Slides | Run time | Covers |
 |---|---|---|---|
-| `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` | 15 | About 13:30 plus demo | The four documents and the working portal, with speaker notes and a QR code to the live demo |
+| `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` | 15 | About 15:00 plus the demo | The four documents and the working portal, with speaker notes and a QR code to the live demo |
 
 The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/docs/screenshots/` and opens with the team and the deployed URL.
 
@@ -24,7 +24,7 @@ The deck is 16:9. Speaker notes are on every slide. It uses the live app screens
 | `ApexCloud_CCMS_Document_Summary_v1.1.pdf` | A4 portrait | 6 pages | Short handout that summarizes the four documents |
 | `ApexCloud_CCMS_Document_Summary_v1.1.pptx` | 16:9 | 8 slides | Short presentation version, with speaker notes |
 
-Both versions cover the same facts. They include the SDD architecture diagram and one UAT screenshot, and close with what is complete and what is deferred.
+Both summarise the same four documents; the PDF adds the document index, group results and entry/exit criteria, and the deck adds a traceability slide. They include the SDD architecture diagram and one UAT screenshot, and close with what is complete and what is deferred.
 
 ## Source of truth
 
