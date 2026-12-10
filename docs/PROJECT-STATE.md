@@ -57,6 +57,8 @@ The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides 
 
 The document summary is `ApexCloud_CCMS_Document_Summary_v1.1.pdf` (6 pages, A4 portrait) and `.pptx` (8 slides, 16:9, speaker notes). It condenses the four documents, uses the SDD architecture diagram and one UAT screenshot, and includes the BR-012 trace through all four documents.
 
+The presentation guide is `Presentation_Guide_ApexCloud_CCMS_v1.1.pdf` / `.docx` (6 pages, A4 portrait). It holds the run of show, two-minute demo script, fallbacks, panel answers, pre-flight checklist and file map.
+
 All four documents are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
 
 `Documents/README.md` is the index. `Documents/_build/` holds the docx-js sources and screenshots.

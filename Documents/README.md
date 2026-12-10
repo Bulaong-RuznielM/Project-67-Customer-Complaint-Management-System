@@ -1,6 +1,6 @@
 # Project 67 Documents
 
-Four documents and one presentation for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each document is provided as an editable DOCX and a print-ready PDF. The deck is provided as PPTX and PDF.
+Four documents, one presentation and a presentation guide for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each document is provided as an editable DOCX and a print-ready PDF. The deck is provided as PPTX and PDF.
 
 | Document | File | Pages | Status | Purpose |
 |---|---|---|---|---|
@@ -18,6 +18,14 @@ UAT-012 and UAT-013 were re-executed on the final build on 10 December 2026. The
 | `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` | 15 | About 15:00 plus the demo | The four documents and the working portal, with speaker notes and a QR code to the live demo |
 
 The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/deck/assets/` and `_build/docs/screenshots/` and opens with the team and the deployed URL.
+
+## Presentation guide
+
+| File | Format | Length | Use |
+|---|---|---|---|
+| `Presentation_Guide_ApexCloud_CCMS_v1.1.pdf` / `.docx` | A4 portrait | 6 pages | Run of show, two-minute demo script, fallbacks, panel answers, pre-flight checklist and file map |
+
+The guide is the rehearsal copy, not a fifth assignment document. It repeats the deck timings on purpose so the presenter can work from one page.
 
 ## Document summary
 
@@ -38,7 +46,7 @@ The documents describe the app as built: a static single-page application with a
 
 ## Version
 
-All four documents, the presentation, the document summary and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
+All four documents, the presentation, the document summary, the presentation guide and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
 
 ## Sign-off
 
@@ -56,4 +64,4 @@ Bundang, Angelo is recorded as Business Sponsor and approver. He is not listed a
 
 ## Regenerating
 
-The documents were generated with `docx` from the content files in the build workspace. Edit the DOCX directly for small changes. For structural changes, keep the same section order and table layout.
+The documents were generated with `docx` from the content files in the build workspace. Edit the DOCX directly for small changes. For structural changes, keep the same section order and table layout. The presentation guide is built with `node build-guide.js` in `_build/docs/` and converted with `docx-to-pdf`.
