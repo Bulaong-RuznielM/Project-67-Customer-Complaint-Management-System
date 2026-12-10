@@ -45,7 +45,7 @@ async function build() {
   /* 1 */
   children.push(
     K.h1("1. Introduction and Objectives"),
-    K.p("This document records the user acceptance testing for the ApexCloud Customer Complaint Management System (CCMS) version 1.1. It confirms that the system meets the business requirements in the BRD and works for real users in realistic scenarios before the presentation."),
+    K.p("This document records the user acceptance testing for the ApexCloud Customer Complaint Management System (CCMS) version 1.1. It confirms that the system meets the business requirements in the BRD and works for representative business-user scenarios before the presentation."),
     K.p("Objectives: verify every Must-have business requirement, confirm the business rules and access controls, confirm the messages and empty states, and record evidence for each case."),
     K.h2("1.1 Document control"),
     K.kvTable(C.documentControl),
@@ -101,6 +101,7 @@ async function build() {
       ["UAT environment", "https://project-67-apexcloud-ccms.vercel.app (local fallback at http://localhost:3000)"],
       ["Test accounts", "Customer and staff demo accounts; one new customer and one new staff account created during the run"],
       ["Test data", "Seeded fixture: 4 users, 5 tickets, 13 events; reset before execution"],
+      ["Preview states", "?state=empty, ?state=no-results and ?state=invalid; forced edge-state previews, not user-entered data"],
       ["Defect log", "Section 5 of this document"],
       ["Browsers", "Current Chrome and Edge on Windows 11; responsive checks at 1440 × 1024, 768 × 1024 and 393 × 852"]
     ], [2600, 7480]),
@@ -122,7 +123,7 @@ async function build() {
     ),
     K.h2("4.1 Test evidence"),
     K.p("The figures below are part of the evidence set. Full-size screenshots are stored with the project documents."),
-    ...K.figure(path.join(SHOTS, "submit-validation.png"), 520, 370, "Figure 1. UAT-012 to UAT-015: required fields, invalid email, short description and consent errors."),
+    ...K.figure(path.join(SHOTS, "submit-validation.png"), 520, 370, "Figure 1. UAT-012 to UAT-015: inline validation messages."),
     ...K.figure(path.join(SHOTS, "complaints-empty.png"), 520, 370, "Figure 2. UAT-026: customer empty state with the Submit a Complaint action."),
     ...K.figure(path.join(SHOTS, "dashboard-no-results.png"), 520, 370, "Figure 3. UAT-022: staff no-results state with Clear Filters."),
     ...K.figure(path.join(SHOTS, "staff-detail.png"), 520, 370, "Figure 4. UAT-023 and UAT-024: staff detail, timeline and status control.")

@@ -25,7 +25,7 @@ The eight-slide Document Summary covers the four documents in detail. This deck 
 | 2 | What we built | The portal in one sentence, then 16 requirements, 30 test cases, two roles; the four documents and what each proves | Three stat cards and four document rows | 1:00 |
 | 3 | The problem | Duplicate logs, unknown status, no audit trail. The fix is one reference both sides can quote | Three cards and a closing line | 0:45 |
 | 4 | Users and access | Guest, customer, staff. Route guard, API check, ownership 404, staff code, 8-hour session | Access table | 1:00 |
-| 5 | Submit a complaint | Profile prefilled, category and priority, description and consent, reference returned | Submit form screenshot, four steps | 1:30 |
+| 5 | Submit a complaint | Profile prefilled, category and priority, description and consent, four inline validation errors, reference returned | Submit form screenshot, four steps | 1:30 |
 | 6 | Track it | Own tickets newest first, closed tickets stay visible, lookup by reference | My Complaints and customer detail screenshots | 1:00 |
 | 7 | Staff queue | Stats over active tickets, search three fields, combined filters, closed leaves the queue | Staff dashboard screenshot, four points | 1:30 |
 | 8 | Triage | Status change is the audit trail: actor, time, new status; same status writes nothing | Staff detail screenshot, three points | 1:30 |
@@ -47,6 +47,7 @@ The deck carries the screenshots, so the demo is optional and can fail safely.
 - Customer: login, submit a ticket, note the reference, open My Complaints.
 - Staff: login, find the new ticket, change status to In Progress, show the timeline event.
 - Return to slide 14 for the QR and URL, then close.
+- No comment step; the app has no comment UI
 - If the live app fails, stay on slides 5 to 10. The screenshots carry the same story.
 
 ## Design system

@@ -275,11 +275,11 @@ module.exports = {
   ],
 
   openQuestions: [
-    ["1", "Should real file storage replace attachment metadata in a future phase?", "Developer", "TBD", "Deferred"],
-    ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "TBD", "Deferred"],
-    ["3", "Should email notifications be added for submission and status changes?", "Project manager", "TBD", "Deferred"],
-    ["4", "Should a data retention period be defined for a real deployment?", "Business analyst", "TBD", "Deferred"],
-    ["5", "Should analytics include root-cause categories?", "Business analyst", "TBD", "Deferred"]
+    ["1", "Should real file storage replace attachment metadata in a future phase?", "Developer", "\u2014", "Deferred"],
+    ["2", "Should staff roles split into agent and supervisor?", "Business analyst", "\u2014", "Deferred"],
+    ["3", "Should email notifications be added for submission and status changes?", "Project manager", "\u2014", "Deferred"],
+    ["4", "Should a data retention period be defined for a real deployment?", "Business analyst", "\u2014", "Deferred"],
+    ["5", "Should analytics include root-cause categories?", "Business analyst", "\u2014", "Deferred"]
   ],
 
   revisions: [

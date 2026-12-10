@@ -1,6 +1,6 @@
 # Project 67 — Current State
 
-Last updated: December 8, 2026
+Last updated: 10 December 2026
 
 This file is the handoff for a fresh agent after context compaction. Read it before changing anything.
 
@@ -53,7 +53,7 @@ All four documents are version 1.1, in DOCX and PDF, and committed under `Docume
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 |
 
-The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 15:00 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 15. The approved slide plan is `Documents/PPT-PLAN.md`.
+The presentation is `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf`, 15 slides at 16:9, about 15:00 plus the demo. It has speaker notes on every slide, real app screenshots, and a QR code to the live URL on slide 14. The approved slide plan is `Documents/PPT-PLAN.md`.
 
 The document summary is `ApexCloud_CCMS_Document_Summary_v1.1.pdf` (6 pages, A4 portrait) and `.pptx` (8 slides, 16:9, speaker notes). It condenses the four documents, uses the SDD architecture diagram and one UAT screenshot, and includes the BR-012 trace through all four documents.
 
@@ -77,19 +77,23 @@ What changed:
 - `uat-toc.json` and `support-toc.json` corrected so every printed contents page matches the rebuilt PDF.
 - UAT-001 now covers logout and UAT-012 covers clear-on-input. Both were re-executed against the app and pass.
 
+A pre-presentation recheck on 10 December 2026 found that UAT-012 and UAT-013 still described the pre-read-only form. UAT-012 now tests the four editable required fields; UAT-013 uses the forced `?state=invalid` preview for the read-only profile email. Both were re-executed on the final build and pass, and the UAT figure and deck slide 9 now show the four-error state. The BRD's five TBD due dates were replaced with an em dash, the deck source line and notes were corrected, and the summary p5 group table was realigned to UAT-020/021/022. Signup field errors now clear on input.
+
 Layout: the SDD grew from 18 to 19 pages. BRD 15, SDD 19, UAT 12, Support 19, deck 15, summary 6. Every page-count claim in the README, this file, the summary deck and the summary PDF was updated.
 
 Program changes, approved and verified live:
 
-- `.vercelignore` excludes `Documents/`, so the live site no longer publishes the document set or its build sources.
+- `.vercelignore` excludes `Documents/` and `docs/`, so the live site no longer publishes the document set, the developer handoff notes or their build sources.
 - Complaint name and email are read-only, matching the technical specification.
 - Cross-tab logout no longer resurrects a stale session; lookup works in the forced-empty preview; same-minute timeline events sort correctly; the empty tab strip no longer renders on the login screen.
+- Signup field errors now clear on input, matching the complaint form. Deployed in `ecf5ee9`.
+- `docs/` was added to `.vercelignore` in `fabc12a`; `/docs/PROJECT-STATE.md` and `/docs/DATA-MODEL.md` now return the SPA fallback instead of markdown.
 
 Known and accepted:
 
-- The four approval blocks carry one shared rebuild date.
+- The three approval blocks carry one shared rebuild date. The Support Document has a cover credit and revision history, not an approval block.
 - Course templates were not available, so template compliance is unverified.
-- No Lighthouse report exists; accessibility is now stated as a target, not an achieved score.
+- Lighthouse accessibility scored 100 on the live entry screen. The report is in `_audit/reports/LIGHTHOUSE-live-2026-12-10.json`.
 - Firefox, Safari, real devices and screen readers remain untested, and both documents say so.
 
 Artifacts from the audit live in `_audit/` at the project root and are not committed.
@@ -103,7 +107,7 @@ npm run dev
 
 Open http://localhost:3000. The demo accounts are on the login card. Staff code: `APEX2026`.
 
-Every push to `main` deploys to Vercel. Check the deployment state, then open the production URL and run the smoke test: login as customer and staff, submit one ticket, change one status, reset the demo.
+Current app code: `fabc12a`. Every push to `main` deploys to Vercel. Check the deployment state, then open the production URL and run the smoke test: login as customer and staff, submit one ticket, change one status, reset the demo.
 
 Rollback: Vercel Instant Rollback to the previous production deployment. On the Hobby plan only the immediately previous production deployment is eligible, and auto-assignment is disabled after a rollback until a deployment is promoted.
 

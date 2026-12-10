@@ -190,7 +190,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
     fontSize: 9.5, color: C.ice, align: "right"
   });
 
-  notes(s, "This is the ApexCloud complaint portal, built for Project 67. Most of this deck is the working site: what a customer does, what staff do, and the decisions behind it. The four documents get three slides at the start and a mention at the end. The team is listed by role.");
+  notes(s, "This is the ApexCloud complaint portal, built for Project 67. Most of this deck is the working site: what a customer does, what staff do, and the decisions behind it. The four documents get one slide at the start and a reminder at the end. The team is listed by role.");
 }
 
 /* ---------- 2. what we built, and the documents ---------- */
@@ -302,7 +302,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
   });
 
   source(s, "Source: BR-001, BR-002, UAT-008 to UAT-010");
-  notes(s, "Two stored roles, plus the guest state. The important line is the last one: the route guard is not the security model, the API check is. A customer who types a staff URL is redirected, and a customer who calls the API directly gets 404 for another customer's ticket.");
+  notes(s, "Two stored roles, plus the guest state. The important line is the last one: the route guard is not the security boundary; the API check is the enforcement point in this browser demo. A customer who types a staff URL is redirected, and a customer who calls the API directly gets 404 for another customer's ticket.");
 }
 
 /* ---------- 5. submit ---------- */
@@ -325,7 +325,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
     txt(s, step[1], { x: 6.55, y: y + 0.28, w: 6.0, h: 0.3, fontSize: 11.5, color: C.ink });
   });
 
-  txt(s, "Six validation messages, each inline, with focus moved to the first invalid field.", {
+  txt(s, "Validation messages are inline, with focus on the first invalid field.", {
     x: 6.55, y: 5.55, w: 6.0, h: 0.6, fontSize: 11.5, color: C.muted, lineSpacing: 16
   });
 
@@ -372,7 +372,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
     txt(s, point[1], { x: 6.55, y: y + 0.28, w: 6.0, h: 0.32, fontSize: 11.5, color: C.ink });
   });
 
-  source(s, "Source: BR-009, BR-010, BR-013, UAT-020 to UAT-022");
+  source(s, "Source: BR-009, BR-010, BR-013; UAT-020, UAT-021, UAT-025");
   notes(s, "Stats are computed over active tickets only, so closing a ticket moves the numbers. Filters combine rather than replace, which is the difference between a demo and something usable. Point at the four cards, then the filter bar, then stop.");
 }
 
@@ -400,7 +400,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
   });
 
   source(s, "Source: BR-011, BR-012, UAT-023, UAT-024");
-  notes(s, "This screen is the audit trail. The status change is a real state machine, and each change appends an event with an actor and a timestamp. Re-selecting the same status writes nothing, so the timeline does not fill with noise. This is the behaviour BR-012 describes.");
+  notes(s, "This screen is the audit trail. Each status change is recorded with an actor and a timestamp. Re-selecting the same status writes nothing, so the timeline does not fill with noise. This is the behaviour BR-012 describes.");
 }
 
 /* ---------- 9. edge cases ---------- */
@@ -413,7 +413,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
   s.addImage({ path: path.join(A, "complaints-empty.png"), x: 4.72, y: 1.8, w: 3.9, h: 2.77 });
   s.addImage({ path: path.join(A, "dashboard-no-results.png"), x: 8.89, y: 1.8, w: 3.9, h: 2.77 });
 
-  txt(s, "Validation: six inline errors", { x: 0.55, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
+  txt(s, "Validation: four inline errors", { x: 0.55, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
   txt(s, "Customer empty state", { x: 4.72, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
   txt(s, "Staff no-results state", { x: 8.89, y: 4.65, w: 3.9, h: 0.28, fontSize: 11, bold: true, color: C.navy });
 
@@ -422,7 +422,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
   });
 
   source(s, "Source: BR-004, BR-014, UAT-012 to UAT-015, UAT-022, UAT-026");
-  notes(s, "These are the screens that separate a finished product from a prototype. Errors are inline and focused, the empty state offers the next action, and the no-results state offers a way back. All three are specified and tested, not improvised.");
+  notes(s, "These are the screens that separate a finished product from a prototype. Errors are inline and focused, the empty state offers the next action, and the no-results state offers a way back. All three are specified and tested, not improvised. This is the normal empty submit; name and email are read-only profile fields, so the email rule is covered by the forced-invalid preview in UAT-013.");
 }
 
 /* ---------- 10. responsive ---------- */
@@ -456,8 +456,8 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
 
   s.addImage({ path: path.join(A, "architecture.png"), x: 6.5, y: 1.75, w: 6.2, h: 4.34 });
 
-  txt(s, "Views and UI", { x: 0.55, y: 1.85, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
-  txt(s, "Screen modules and shared components.", { x: 0.55, y: 2.12, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
+  txt(s, "Views, router and UI", { x: 0.55, y: 1.85, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
+  txt(s, "Screen modules, role guards and shared components.", { x: 0.55, y: 2.12, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
   txt(s, "API client", { x: 0.55, y: 2.55, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
   txt(s, "The only surface the views can call.", { x: 0.55, y: 2.82, w: 5.6, h: 0.28, fontSize: 11, color: C.ink });
   txt(s, "Simulated server", { x: 0.55, y: 3.25, w: 5.6, h: 0.28, fontSize: 12.5, bold: true, color: C.navy });
@@ -471,7 +471,7 @@ pres.defineSlideMaster({ title: "CLOSING", background: { color: C.navy } });
   });
 
   source(s, "Source: SDD §3 and §3.5, Figure 1");
-  notes(s, "The stack is deliberately shaped like a real one: views, an API client, a server, and a database. The difference is where it runs. Be honest about the trade: Vercel cannot persist a fake server database, so the data lives in the browser and the demo works offline.");
+  notes(s, "The stack is deliberately shaped like a real one: views, an API client, a server, and a database. The difference is where it runs. Be honest about the trade: Vercel cannot persist a fake server database, so the data lives in the browser and the demo works offline. The diagram splits presentation into views and router, so it draws five boxes for four layers.");
 }
 
 /* ---------- 12. testing ---------- */

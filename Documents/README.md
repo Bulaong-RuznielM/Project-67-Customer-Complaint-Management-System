@@ -9,13 +9,15 @@ Four documents and one presentation for the ApexCloud Customer Complaint Managem
 | User Acceptance Testing | `UAT_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 12 | Completed | 30 executed test cases, results, defect log, summary, sign-off |
 | Support Document | `Support_ApexCloud_CCMS_v1.1.docx` / `.pdf` | 19 | Completed | Support model, incident handling, troubleshooting, runbook, escalation, user manual, installation, backout, release management |
 
+UAT-012 and UAT-013 were re-executed on the final build on 10 December 2026. The validation evidence reflects the read-only name and email fields: four errors on the normal form, and the profile-email error through the forced `?state=invalid` preview.
+
 ## Presentation
 
 | File | Slides | Run time | Covers |
 |---|---|---|---|
 | `ApexCloud_CCMS_Presentation_v1.1.pptx` / `.pdf` | 15 | About 15:00 plus the demo | The four documents and the working portal, with speaker notes and a QR code to the live demo |
 
-The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/docs/screenshots/` and opens with the team and the deployed URL.
+The deck is 16:9. Speaker notes are on every slide. It uses the live app screenshots from `_build/deck/assets/` and `_build/docs/screenshots/` and opens with the team and the deployed URL.
 
 ## Document summary
 
