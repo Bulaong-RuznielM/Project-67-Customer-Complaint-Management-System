@@ -1,6 +1,6 @@
 # Project 67 Documents
 
-Four documents, one presentation and a presentation guide for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each document is provided as an editable DOCX and a print-ready PDF. The deck is provided as PPTX and PDF.
+Four documents, one presentation, a presentation guide and a process flow for the ApexCloud Customer Complaint Management System (CCMS), version 1.1. Each document is provided as an editable DOCX and a print-ready PDF. The deck is provided as PPTX and PDF.
 
 | Document | File | Pages | Status | Purpose |
 |---|---|---|---|---|
@@ -27,6 +27,14 @@ The deck is 16:9. Speaker notes are on every slide. It uses the live app screens
 
 The guide is the rehearsal copy, not a fifth assignment document. It repeats the deck timings on purpose so the presenter can work from one page.
 
+## Process flow
+
+| File | Format | Length | Use |
+|---|---|---|---|
+| `Process_Flow_ApexCloud_CCMS_v1.1.pptx` / `.pdf` | Portrait, 8.5 × 11 in | 5 pages | Access, customer and staff flowcharts, plus industry alignment and the screen guide |
+
+The flowcharts use the real routes and status names. Deferred steps such as assignment, SLA and notifications are marked as future, not drawn as current features.
+
 ## Document summary
 
 | File | Format | Length | Use |
@@ -46,7 +54,7 @@ The documents describe the app as built: a static single-page application with a
 
 ## Version
 
-All four documents, the presentation, the document summary, the presentation guide and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
+All four documents, the presentation, the document summary, the presentation guide, the process flow and the application are version **1.1**. The app footer, `package.json`, `js/config.js` and the documents now agree.
 
 ## Sign-off
 

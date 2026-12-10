@@ -59,6 +59,8 @@ The document summary is `ApexCloud_CCMS_Document_Summary_v1.1.pdf` (6 pages, A4 
 
 The presentation guide is `Presentation_Guide_ApexCloud_CCMS_v1.1.pdf` / `.docx` (6 pages, A4 portrait). It holds the run of show, two-minute demo script, fallbacks, panel answers, pre-flight checklist and file map.
 
+The process flow is `Process_Flow_ApexCloud_CCMS_v1.1.pptx` / `.pdf` (5 pages, portrait 8.5 × 11 in). It holds the access, customer and staff flowcharts, the industry alignment table and the screen guide.
+
 All four documents are marked Complete or Completed. The open questions in the BRD and SDD are marked Deferred as future-phase items, not v1 blockers.
 
 `Documents/README.md` is the index. `Documents/_build/` holds the docx-js sources and screenshots.
