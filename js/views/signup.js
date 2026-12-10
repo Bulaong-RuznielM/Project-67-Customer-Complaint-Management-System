@@ -136,6 +136,16 @@
         CCMS.Router.navigate(CONFIG.landing[response.data.user.role]);
       });
     });
+
+    form.addEventListener('input', function (event) {
+      const control = event.target;
+      const container = control.closest('.field') || control.closest('.checkbox-row');
+      if (!container || !container.classList.contains('has-error')) return;
+      container.classList.remove('has-error');
+      control.removeAttribute('aria-invalid');
+      const message = container.querySelector('.field-error');
+      if (message) message.remove();
+    });
   }
 
   CCMS.Views = CCMS.Views || {};
