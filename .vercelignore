@@ -1,4 +1,5 @@
-# The assignment documents and their build sources are not part of the
-# deployed application. Without this, the SPA rewrite leaves every
-# Documents/... path publicly downloadable from the demo domain.
+# The assignment documents, developer handoff notes and build sources are not part of the
+# deployed demo. Without this, the SPA rewrite leaves every
+# Documents/... and docs/... path publicly downloadable from the demo domain.
 Documents/
+docs/
